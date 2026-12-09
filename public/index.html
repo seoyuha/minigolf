@@ -379,7 +379,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .watchbar .nm{background:#fff8e8ee;border:3px solid var(--wood);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 var(--wood2);white-space:nowrap;font-size:16px}
 .watchbar .nm b{color:#2f7fd0}
 .watchbar.none{display:none}
-#wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:8px 0 2px;justify-content:center;gap:4px}#wbTch .seg button{font-size:13px;padding:3px 8px;min-height:32px}#wbTch .nb{width:32px;height:32px;font-size:13px}#wbTch .nm{font-size:13px;padding:3px 10px}
+#wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:10px 0 2px;justify-content:center;gap:8px}
 .watchbtn{font:inherit;font-family:Jua;font-size:13px;border:2px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:2px 8px;cursor:pointer;min-height:30px}
 .watchbtn.on{background:#2f7fd0;color:#fff;border-color:#1d4f87}
 /* ===== 하는 방법 ===== */
@@ -427,6 +427,12 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .howbtn{position:absolute;top:84%;transform:translateX(-50%);border:0;cursor:pointer;font-family:Jua;font-size:2.3cqw;color:#fff;padding:.6cqw 2cqw .9cqw;border-radius:999px;background:linear-gradient(#6cc447,#3f962a);box-shadow:0 .4cqw 0 #2b6b1a,0 .6cqw .6cqw rgba(0,0,0,.25);border:.3cqw solid #fff8;text-shadow:0 .2cqw 0 rgba(0,0,0,.25);white-space:nowrap}
 .hudhelp{font:inherit;font-family:Jua;font-size:16px;border:3px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--wood2);min-height:44px;white-space:nowrap}
 @media(max-width:760px){.howto .hrow{grid-template-columns:1fr}.howto .demo{max-width:240px;margin:0 auto}.howto .cards{grid-template-columns:1fr 1fr}}
+
+.tchwatch .course{border-width:5px}
+#tchFs{font-size:15px;padding:4px 12px;min-height:36px}
+.tchwatch:fullscreen{background:#2b1a0a;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:12px}
+.tchwatch:fullscreen .course{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto}
+.tchwatch:fullscreen>.row{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto 6px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -562,6 +568,10 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
         </div>
         <p class="note" style="margin:0">‘다음 홀로!’를 한 번 누르면 홀 결과가 TV에 뜨고, 한 번 더 누르면 다음 홀이 시작돼요.</p>
       </div>
+      <div class="panel tchwatch" id="tchWatch">
+        <div class="row" style="justify-content:space-between;margin:0"><div class="ribbon orange">🎥 관전 화면</div><button class="watchbtn" id="tchFs" title="관전 화면을 전체 화면으로">⛶ 전체 화면</button></div>
+        <div class="course" id="tchCourse"><canvas id="cvTch" width="1000" height="563"></canvas></div><div class="watchbar none" id="wbTch" data-k="Tch"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div>
+      </div>
       <div class="panel">
         <div class="ribbon">⚙️ 게임 설정</div>
         <div class="row">
@@ -583,7 +593,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
         <div class="scroll"><table class="stack"><thead><tr><th>순위</th><th>이름</th><th>공</th><th>상태</th><th class="num">타수</th><th class="num">골프</th><th class="num">영어</th><th class="num">교환권</th><th class="num">합계</th><th></th></tr></thead><tbody id="tTable"></tbody></table></div>
       </div>
     </div>
-    <aside class="panel" data-frame="frame_red"><div class="ribbon orange">미니 코스</div><div class="course" style="border-width:4px"><canvas id="cvTch" width="1000" height="563"></canvas></div><div class="watchbar none" id="wbTch" data-k="Tch"><div class="seg"><button data-wm="all" class="on">🎥 전체</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><div class="ribbon purple" style="margin-top:12px">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
+    <aside class="panel" data-frame="frame_red"><div class="ribbon purple">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
   </div>
 </section>
 </main>
@@ -1019,7 +1029,9 @@ function renderTeacher(){const r=ROOM,s=r.settings;$('#tClsName').textContent=r.
  $('#sEvAuto').checked=s.evAuto;$('#sChat').checked=s.chatOn;$('#sTrade').checked=s.tradeOn;$('#sHit').checked=s.ballHit;
  document.querySelectorAll('[data-m]').forEach(x=>{x.checked=s.order.includes(+x.dataset.m);x.disabled=r.phase!=='lobby'});
  $('#cStart').disabled=!(r.phase==='lobby'||r.phase==='final');$('#cHole').disabled=r.phase!=='end';
- $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td><button class="watchbtn${WATCH.Tch.m!=='all'&&WATCH.Tch.id===p.id?' on':''}" data-watch="${p.id}" title="미니 코스에서 이 학생 시점으로 보기">👀</button> ${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
+ $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td><button class="watchbtn${WATCH.Tch.m!=='all'&&WATCH.Tch.id===p.id?' on':''}" data-watch="${p.id}" title="관전 화면에서 이 학생 시점으로 보기">👀</button> ${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
+$('#tchFs').onclick=()=>{const el=$('#tchWatch');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else el.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{$('#tchFs').textContent=document.fullscreenElement===$('#tchWatch')?'✕ 전체 화면 끝내기':'⛶ 전체 화면'});
 $('#fsBtn').onclick=()=>{try{$('#v-gal').requestFullscreen().catch(()=>{})}catch(e){}};
 }
 </script>
