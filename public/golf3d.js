@@ -610,7 +610,20 @@ function frame(cv, c) {
       else v.qDone = 1; } }
   v.r.render(scene, cam);
   labels(v, c);
-  if (c.mode === 'follow') mini(v, c, mf); else if (v.mini) v.mini.style.display = 'none';
+  if (c.mode === 'follow' && !c.watch) mini(v, c, mf); else if (v.mini) v.mini.style.display = 'none';
+}
+// 교사·TV 학생 시점일 때 오른쪽 위 작은 창: 코스 전체를 내려다봐요(장면은 그대로, 카메라만 따로)
+function pip(cv, at) {
+  if (!scene || !W.m) return;
+  const v = view(cv); fit(v); if (!v.w) return;
+  if (!v.faded) { v.faded = 1; v.r.setPixelRatio(1); v.w = 0; fit(v); }
+  const cam = v.cam, asp = cam.aspect, th2 = Math.tan(15 * Math.PI / 180), L = Math.max((W.sx / 2 + 90) / (th2 * asp), (W.sz / 2 + 60) / th2) * 1.06;
+  cam.position.set(W.cx, L * .6, W.cz + 20 + L * .8); cam.lookAt(W.cx, 0, W.cz + 20);
+  cam.fov = 30; cam.updateProjectionMatrix();
+  v.r.render(scene, cam);
+  // 지금 보고 있는 학생 공 위치 표시
+  let mk = v.mk; if (!mk) { mk = v.mk = document.createElement('i'); mk.className = 'pipmk'; cv.parentElement.appendChild(mk); }
+  if (at) { tmpV.set(at.x, 4, at.y).project(cam); mk.style.display = ''; mk.style.left = ((tmpV.x + 1) / 2 * 100) + '%'; mk.style.top = ((1 - tmpV.y) / 2 * 100) + '%'; } else mk.style.display = 'none';
 }
 const d0 = (md) => md.mv;
 let frCount = 0; const fr0 = () => (++frCount % 20) === 0;
@@ -686,5 +699,5 @@ function release(cv) { const v = VIEWS.get(cv); if (v) v.man = 0; }
 // WebGL 되는지 확인
 let ok = false;
 try { const t = document.createElement('canvas'); ok = !!(t.getContext('webgl2') || t.getContext('webgl')); } catch (e) { ok = false; }
-window.G3D = { ok, frame, ground, yawOf, rotate, release, play, sound, sample: (n, v) => sndOn && sample(n, v) };
+window.G3D = { ok, frame, pip, ground, yawOf, rotate, release, play, sound, sample: (n, v) => sndOn && sample(n, v) };
 document.documentElement.classList.toggle('has3d', ok);
