@@ -389,7 +389,8 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .howto .htitle{position:absolute;left:50%;top:12.5%;width:40%;transform:translateX(-50%);z-index:2;pointer-events:none}
 .howto .hin{position:absolute;left:7.8%;right:7.5%;top:29.5%;bottom:12%;overflow:hidden}
 .howto .hpg{display:none;height:100%;flex-direction:column;gap:.9cqw}.howto .hpg.on{display:flex}
-.howto h3{font-family:Jua;font-size:2.3cqw;margin:0;line-height:1.1}
+.howto h3{font-family:Jua;font-size:2.3cqw;margin:0;line-height:1.1;padding-left:1.6cqw}
+.howto .hskip{position:absolute;right:9%;top:16.5%;z-index:3;border:0;background:none;padding:0;cursor:pointer;width:14cqw;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.3))}.howto .hskip img{width:100%;display:block}
 .howto .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
 .howto figure{margin:0;text-align:center}.howto figure img{width:76%;display:block;margin:0 auto .4cqw;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.2))}
 .howto figcaption{font-size:1.32cqw;line-height:1.38}.howto figcaption b{display:block;font-family:Jua;font-weight:400;font-size:1.75cqw;color:#c2461f;margin-bottom:.2cqw}
@@ -410,7 +411,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .howbtn{position:absolute;top:83%;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;width:22cqw;filter:drop-shadow(0 .4cqw .3cqw rgba(0,0,0,.3))}.howbtn img{width:100%;display:block}
 .hudhelp{border:0;background:none;padding:0;cursor:pointer;min-height:44px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}.hudhelp img{height:50px;display:block}
 @media(max-width:700px),(max-height:420px){.howto .hbox{aspect-ratio:auto;width:96vw;max-height:94vh;overflow:auto;background:var(--cream);border:5px solid var(--wood);border-radius:20px;container-type:normal;padding:12px}
- .howto .htitle,.howto .hin,.howto .hnav{position:static;transform:none}.howto .htitle{width:min(70%,320px);margin:0 auto 8px;display:block}.howto .hin{overflow:visible}
+ .howto .htitle,.howto .hin,.howto .hnav{position:static;transform:none}.howto .hskip{position:static;display:block;width:140px;margin:0 0 6px auto}.howto .htitle{width:min(70%,320px);margin:0 auto 8px;display:block}.howto .hin{overflow:visible}
  .howto h3{font-size:18px}.howto .shots,.howto .hcards{grid-template-columns:1fr 1fr}.howto figcaption,.howto .tipl,.howto .hcard>div,.howto .hlead,.howto table.sc td{font-size:13px}.howto figcaption b,.howto .hcard>div>b:first-child{font-size:15px}
  .howto .hnav{margin-top:10px}.howto .hnav .btn{font-size:15px;height:44px;min-width:100px}.howto .hdots i{width:18px;height:18px}}
 
@@ -590,7 +591,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 </main>
 <!-- 하는 방법 -->
 <div class="howto" id="howto" role="dialog" aria-modal="true" aria-label="게임 하는 방법"><div class="hbox">
-  <img class="htitle" src="img/howto/help_title.webp" alt="HOW TO PLAY · 게임 하는 방법">
+  <img class="htitle" src="img/howto/help_title.webp" alt="HOW TO PLAY · 게임 하는 방법"><button class="hskip" id="howSkip" aria-label="건너뛰기"><img src="img/ui2/btn_skip.webp" alt=""></button>
   <div class="hin">
   <div class="hpg on">
     <h3>1. 공을 앞으로 보내는 방법</h3>
@@ -711,7 +712,7 @@ socket.on('bank',b=>renderBank(b));
 socket.on('bres',r=>{if(!bankQ||bankQ.id!==r.id)return;sfxP(r.ok?'quiz_correct':'quiz_incorrect',.7);markOpts('#bankQ','data-b',r.a,bankQ.ans);$('#bankMsg').innerHTML=`<img class="bok" src="img/ui4/quiz-${r.ok?'correct':'try-again'}.webp" alt="${r.ok?'Correct!':'Try again!'}">`+(r.ok?`+${r.g}점`:'4초 뒤 다음 문제');setTimeout(newBank,r.ok?700:4000)});
 
 function route(){if(!role||!ROOM)return;const ph=ROOM.phase;
- if(role==='stu'){show(ph==='lobby'?'lobby':'play');if(ph==='lobby'&&!window.__howSeen){window.__howSeen=1;try{if(!sessionStorage.getItem('golfHow')){sessionStorage.setItem('golfHow','1');howOpen()}}catch(e){howOpen()}}}
+ if(role==='stu'){show(ph==='lobby'?'lobby':'play');/* 입장하면 하는 방법을 꼭 한 번 보여 줘요(건너뛰기 가능) */if(!window.__howSeen){window.__howSeen=1;howOpen()}}
  if(role==='gal'){show('gal');$('#galLobby').style.display=ph==='lobby'?'flex':'none';$('#galPlay').style.display=ph==='lobby'?'none':'grid'}
  if(role==='tch')show('tch')}
 
@@ -996,6 +997,7 @@ function howShow(i){const pgs=document.querySelectorAll('#howto .hpg');howPg=Mat
  $('#howPrev').style.visibility=howPg?'visible':'hidden';$('#howNext').textContent=howPg===pgs.length-1?'알겠어요! 👍':'다음 ▶'}
 function howOpen(){if(ROOM&&ROOM.settings)document.querySelectorAll('.tkN').forEach(x=>x.textContent=ROOM.settings.tkN);howShow(0);$('#howto').classList.add('on')}
 function howClose(){$('#howto').classList.remove('on')}
+$('#howSkip').onclick=()=>howClose();
 $('#howPrev').onclick=()=>howShow(howPg-1);
 $('#howNext').onclick=()=>{if(howPg===document.querySelectorAll('#howto .hpg').length-1)howClose();else howShow(howPg+1)};
 document.addEventListener('click',e=>{if(e.target.closest('[data-how]'))howOpen();else if(e.target.id==='howto')howClose()});
