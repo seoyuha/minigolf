@@ -366,6 +366,67 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 @media(min-width:601px){.stack{border-collapse:separate;border-spacing:0 3px}.stack thead tr{background:url(img/ui4/student-table-header.webp) 0 0/100% 100% no-repeat}.stack tbody tr{background:url(img/ui4/student-table-row.webp) 0 0/100% 100% no-repeat}
 .stack th,.stack td{border-bottom:0}.stack th{white-space:nowrap;color:#fff7e6;text-shadow:0 1px 0 #6b3b12}.stack tr>:first-child{padding-left:3%}.stack tr>:last-child{padding-right:3%}.stack tbody tr.off{opacity:.55}}
 .qok{height:56px;width:auto}.bok{height:30px;width:auto;vertical-align:middle;margin-right:6px}
+
+/* ===== 교사·TV 학생 시점 보기 ===== */
+.watchbar{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:Jua}
+.watchbar .seg{display:flex;background:#fff8e8ee;border:3px solid var(--wood);border-radius:999px;box-shadow:0 3px 0 var(--wood2);overflow:hidden}
+.watchbar .seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:5px 12px;cursor:pointer;white-space:nowrap;min-height:36px}
+.watchbar .seg button+button{border-left:2px solid var(--line)}
+.watchbar .seg button.on{background:linear-gradient(#73c24c,#4c9a2d);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+.watchbar .who2{display:none;align-items:center;gap:4px}
+.watchbar.one .who2,.watchbar.auto .who2{display:flex}
+.watchbar .nb{width:38px;height:38px;border-radius:50%;border:3px solid #fff8e6;background:radial-gradient(circle at 35% 30%,#7cc6ff,#2f7fd0 70%);color:#fff;font-size:16px;cursor:pointer;box-shadow:0 3px 0 #1d4f87;padding:0 0 2px}
+.watchbar .nm{background:#fff8e8ee;border:3px solid var(--wood);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 var(--wood2);white-space:nowrap;font-size:16px}
+.watchbar .nm b{color:#2f7fd0}
+.watchbar.none{display:none}
+#wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:8px 0 2px;justify-content:center;gap:4px}#wbTch .seg button{font-size:13px;padding:3px 8px;min-height:32px}#wbTch .nb{width:32px;height:32px;font-size:13px}#wbTch .nm{font-size:13px;padding:3px 10px}
+.watchbtn{font:inherit;font-family:Jua;font-size:13px;border:2px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:2px 8px;cursor:pointer;min-height:30px}
+.watchbtn.on{background:#2f7fd0;color:#fff;border-color:#1d4f87}
+/* ===== 하는 방법 ===== */
+.howto{position:fixed;inset:0;z-index:60;background:rgba(30,18,6,.62);display:none;align-items:center;justify-content:center;padding:2vh 2vw}
+.howto.on{display:flex}
+.howto .hbox{width:min(1040px,100%);max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.howto .htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.howto .hdots{display:flex;gap:6px}.howto .hdots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}.howto .hdots i.on{background:var(--green)}
+.howto .hpg{display:none}.howto .hpg.on{display:block}
+.howto h3{font-family:Jua;font-size:clamp(20px,2.4vw,28px);margin:0 0 6px;color:var(--ink)}
+.howto .hrow{display:grid;grid-template-columns:minmax(220px,36%) 1fr;gap:16px;align-items:center}
+.howto ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.howto ol li{display:flex;gap:10px;align-items:flex-start;font-size:clamp(15px,1.6vw,19px);line-height:1.4}
+.howto ol li>b.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-family:Jua;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 0 var(--green2)}
+.howto .em{color:#d2462f;font-weight:700}
+.howto .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.howto .card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px;font-size:clamp(14px,1.4vw,17px);line-height:1.4}
+.howto .card .ic{font-size:30px;line-height:1;display:block;margin-bottom:4px}
+.howto .card b.t{font-family:Jua;font-size:clamp(16px,1.6vw,19px);display:block;color:var(--ink)}
+.howto .card .gain{color:#2c7f1d;font-weight:700}.howto .card .loss{color:#c23a2b;font-weight:700}
+.howto table.sc{border-collapse:separate;border-spacing:4px;width:100%;font-family:Jua;text-align:center}
+.howto table.sc td{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 4px;font-size:clamp(13px,1.4vw,17px)}
+.howto table.sc tr:first-child td{background:var(--cream2)}
+.howto .hnav{display:flex;justify-content:center;gap:12px;margin-top:4px}
+.howto .hnav .btn{min-width:150px}
+.howto .tipl{margin:8px 0 0;background:#fffbe9;border:2px dashed var(--wood);border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.4vw,17px)}
+/* 공 치기 그림 */
+.demo{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:5px solid var(--wood);background:linear-gradient(#9fd7ff 0 18%,#6cc35a 18%,#4fa83f);box-shadow:0 5px 0 var(--wood2)}
+.demo .lane{position:absolute;left:30%;right:30%;top:14%;bottom:0;background:repeating-linear-gradient(#78d064 0 22px,#6cc35a 22px 44px);border-left:6px solid #b07a40;border-right:6px solid #b07a40}
+.demo .flag{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:34px}
+.demo .cup{position:absolute;left:50%;top:27%;width:26px;height:10px;margin-left:-13px;border-radius:50%;background:#1f3a12}
+.demo .ball{position:absolute;left:50%;top:66%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ddd 60%,#aaa);box-shadow:0 3px 3px rgba(0,0,0,.3);animation:dball 3.6s infinite}
+.demo .pull{position:absolute;left:50%;top:66%;width:6px;margin-left:-3px;height:0;background:repeating-linear-gradient(#fff 0 6px,transparent 6px 11px);animation:dpull 3.6s infinite}
+.demo .arw{position:absolute;left:50%;top:66%;width:0;height:0;margin:-46px 0 0 -12px;border:12px solid transparent;border-bottom:22px solid #ffd23f;border-top:0;opacity:0;animation:darw 3.6s infinite;filter:drop-shadow(0 2px 0 #a07000)}
+.demo .hand{position:absolute;left:50%;top:66%;font-size:40px;margin:-4px 0 0 -14px;animation:dhand 3.6s infinite}
+.demo .pw{position:absolute;left:8%;right:8%;bottom:5%;height:14px;border-radius:8px;background:#fff8;border:3px solid #fff}
+.demo .pw i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#ffd23f,#ff7a3b);animation:dpw 3.6s infinite}
+.demo .lbl{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:Jua;color:#fff;font-size:17px;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:dlbl 3.6s infinite}
+@keyframes dhand{0%,8%{transform:translateY(0);opacity:0}14%{opacity:1;transform:translateY(0)}45%,55%{transform:translateY(80px);opacity:1}60%,100%{transform:translateY(80px);opacity:0}}
+@keyframes dpull{0%,14%{height:0}45%,56%{height:80px}57%,100%{height:0}}
+@keyframes dpw{0%,14%{width:0}45%,56%{width:72%}62%,100%{width:0}}
+@keyframes darw{0%,20%{opacity:0}30%,56%{opacity:1}58%,100%{opacity:0}}
+@keyframes dball{0%,56%{transform:translateY(0)}84%,92%{transform:translateY(-140px) scale(.8)}96%{transform:translateY(-140px) scale(0)}100%{transform:translateY(0) scale(1)}}
+@keyframes dlbl{0%,12%{content:''}}
+.howbtn{position:absolute;top:84%;transform:translateX(-50%);border:0;cursor:pointer;font-family:Jua;font-size:2.3cqw;color:#fff;padding:.6cqw 2cqw .9cqw;border-radius:999px;background:linear-gradient(#6cc447,#3f962a);box-shadow:0 .4cqw 0 #2b6b1a,0 .6cqw .6cqw rgba(0,0,0,.25);border:.3cqw solid #fff8;text-shadow:0 .2cqw 0 rgba(0,0,0,.25);white-space:nowrap}
+.hudhelp{font:inherit;font-family:Jua;font-size:16px;border:3px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--wood2);min-height:44px;white-space:nowrap}
+@media(max-width:760px){.howto .hrow{grid-template-columns:1fr}.howto .demo{max-width:240px;margin:0 auto}.howto .cards{grid-template-columns:1fr 1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -424,7 +485,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
     <div class="ov lbcnt" id="lbCount" style="left:57.8%;top:39.6%;width:13.6%;height:10%"></div>
     <div class="ov lbtiles" id="lobbyFriends" style="left:22.1%;top:53.6%;width:55.8%;height:14.4%"></div>
     <div class="ov lbnotice" id="lobbyMsg" style="left:32.8%;top:71.8%;width:38%;height:6.6%">선생님이 시작하면 골프공이 랜덤으로 정해져요!</div>
-    <button class="dexbtn" id="dexBtn" aria-expanded="false"><img src="img/ui2/btn_catalog.webp" alt="도감 보기"></button>
+    <button class="howbtn" data-how style="left:36%">❓ 하는 방법</button><button class="dexbtn" id="dexBtn" aria-expanded="false" style="left:62%"><img src="img/ui2/btn_catalog.webp" alt="도감 보기"></button>
   </div>
   <div id="dexWrap" class="panel" style="display:none;max-width:1100px;margin:16px auto 0">
     <div class="ribbon">📖 골프공 도감 (40종)</div>
@@ -440,7 +501,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
   <div class="hud">
     <span class="pill"><img class="ic" src="img/ui3/info-flag.webp" alt=""><span id="hMap"></span></span><span class="pill"><img class="ic" src="img/ui3/info-club.webp" alt="">타수 <b id="hStroke">0</b> / 파 <span id="hPar"></span></span>
     <span class="pill"><img class="ic" src="img/ui3/info-clock.webp" alt="남은 시간"><b id="hTime">0:00</b></span><span class="pill"><img class="ic" src="img/ui3/info-ball.webp" alt="">내 공 <img id="hBall" alt=""></span><span class="pill"><img class="ic" src="img/ui3/info-medal.webp" alt="">지금 <b id="hRank">-</b>등</span>
-    <button class="ibtn sndbtn" id="sndBtn" aria-label="소리 켜기/끄기"><img src="img/ui2/sound_on.webp" alt=""></button><script>try{if(localStorage.getItem('golfSnd')==='0')document.currentScript.previousElementSibling.firstChild.src='img/ui2/sound_off.webp'}catch(e){}</script><button class="ibtn hbtn" id="mulBtn"><img src="img/ui2/btn_mulligan.webp" alt="멀리건 퀴즈"></button>
+    <button class="ibtn sndbtn" id="sndBtn" aria-label="소리 켜기/끄기"><img src="img/ui2/sound_on.webp" alt=""></button><script>try{if(localStorage.getItem('golfSnd')==='0')document.currentScript.previousElementSibling.firstChild.src='img/ui2/sound_off.webp'}catch(e){}</script><button class="hudhelp" data-how aria-label="하는 방법">❓ 방법</button><button class="ibtn hbtn" id="mulBtn"><img src="img/ui2/btn_mulligan.webp" alt="멀리건 퀴즈"></button>
   </div>
   <div class="grid">
     <div>
@@ -468,13 +529,13 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
     <div class="ov lbcnt" id="galCount" style="left:57.8%;top:39.6%;width:13.6%;height:10%"></div>
     <div class="ov lbtiles" id="galFriends" style="left:22.1%;top:53.6%;width:55.8%;height:14.4%"></div>
     <div class="ov lbnotice" style="left:32.8%;top:71.8%;width:38%;height:6.6%;font-size:1.5cqw">태블릿에서 <b id="galUrl" style="color:#1d5fb3;margin:0 .4cqw"></b> 접속 → 반 코드 입력</div>
-    <div class="ov" id="galCls" style="left:3%;top:4%;padding:.6cqw 1.6cqw;font-size:2cqw;background:#fff8e8ee;border:.3cqw solid #b07a40;border-radius:999px"></div>
+    <button class="howbtn" data-how style="left:50%;top:84%">❓ 하는 방법 보기</button><div class="ov" id="galCls" style="left:3%;top:4%;padding:.6cqw 1.6cqw;font-size:2cqw;background:#fff8e8ee;border:.3cqw solid #b07a40;border-radius:999px"></div>
   </div></div>
   <div id="galPlay" class="tv3">
     <aside class="panel" data-frame="frame_red"><div class="ribbon orange"><img src="img/ui/icons_trophy.webp" alt="">실시간 랭킹</div><ol class="rank" id="rkGal"></ol></aside>
     <div>
       <div class="panel" style="padding:10px 14px"><div class="holebar"><span class="pill"><img class="ic" src="img/ui3/info-flag.webp" alt=""><span id="gMap"></span></span><span class="pill"><img class="ic" src="img/ui3/info-hole.webp" alt=""><span id="gHole"></span></span><span class="timer" id="gTime">0:00</span></div>
-      <div class="course"><canvas id="cvGal" width="1000" height="563"></canvas><button id="musBtn" aria-label="배경음악 켜기/끄기"><img src="img/ui3/tv-music-off.webp" alt=""><span>음악 켜기</span></button><div class="windfx"></div><div class="ov3d"><img src="img/ui4/pause-pause-banner.webp" alt="잠깐 멈춤"></div><div class="evb" id="evGal"><img alt=""><span></span></div>
+      <div class="course"><canvas id="cvGal" width="1000" height="563"></canvas><div class="watchbar none" id="wbGal" data-k="Gal"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><button id="musBtn" aria-label="배경음악 켜기/끄기"><img src="img/ui3/tv-music-off.webp" alt=""><span>음악 켜기</span></button><div class="windfx"></div><div class="ov3d"><img src="img/ui4/pause-pause-banner.webp" alt="잠깐 멈춤"></div><div class="evb" id="evGal"><img alt=""><span></span></div>
         <div class="cd3"></div><div class="intro" id="inGal"><img class="c" alt=""><div class="cap"><img src="img/ui/banners_ready.webp" alt="Are you ready?"><div></div></div></div>
         <div class="modal" id="galOver"><div class="mbox bare" id="galBox" style="width:min(560px,100%)"></div></div></div></div>
       <div id="galFinal" style="display:none;margin-top:14px"></div>
@@ -522,10 +583,54 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
         <div class="scroll"><table class="stack"><thead><tr><th>순위</th><th>이름</th><th>공</th><th>상태</th><th class="num">타수</th><th class="num">골프</th><th class="num">영어</th><th class="num">교환권</th><th class="num">합계</th><th></th></tr></thead><tbody id="tTable"></tbody></table></div>
       </div>
     </div>
-    <aside class="panel" data-frame="frame_red"><div class="ribbon orange">미니 코스</div><div class="course" style="border-width:4px"><canvas id="cvTch" width="1000" height="563"></canvas></div><div class="ribbon purple" style="margin-top:12px">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
+    <aside class="panel" data-frame="frame_red"><div class="ribbon orange">미니 코스</div><div class="course" style="border-width:4px"><canvas id="cvTch" width="1000" height="563"></canvas></div><div class="watchbar none" id="wbTch" data-k="Tch"><div class="seg"><button data-wm="all" class="on">🎥 전체</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><div class="ribbon purple" style="margin-top:12px">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
   </div>
 </section>
 </main>
+<!-- 하는 방법 -->
+<div class="howto" id="howto" role="dialog" aria-modal="true" aria-labelledby="howTitle"><div class="panel hbox">
+  <div class="htop"><div class="ribbon" id="howTitle">⛳ 게임 하는 방법</div><div class="hdots" id="howDots"><i class="on"></i><i></i><i></i></div></div>
+  <div class="hpg on">
+    <h3>1. 공을 앞으로 보내는 방법</h3>
+    <div class="hrow">
+      <div class="demo" aria-hidden="true"><div class="lane"></div><div class="cup"></div><div class="flag">⛳</div><div class="pull"></div><div class="arw"></div><div class="ball"></div><div class="hand">👆</div><div class="pw"><i></i></div><div class="lbl">꾹 → 아래로 당기기 → 놓기!</div></div>
+      <div>
+        <ol>
+          <li><b class="n">1</b><span>코스 화면 아무 곳이나 손가락으로 <b class="em">꾹 누르세요.</b></span></li>
+          <li><b class="n">2</b><span>누른 채로 <b class="em">아래로(내 쪽으로) 당기세요.</b> 많이 당길수록 세게 나가요. 아래 <b>힘 막대</b>와 노란 화살표를 보세요.</span></li>
+          <li><b class="n">3</b><span><b class="em">손을 떼면</b> 공이 앞으로 굴러가요. 새총처럼 <b>당긴 쪽의 반대쪽</b>으로 가요. 왼쪽 아래로 당기면 오른쪽 앞으로 가요.</span></li>
+          <li><b class="n">4</b><span>공이 <b>완전히 멈추면</b> 다시 칠 수 있어요. 홀컵(⛳)에 넣으면 그 홀은 끝!</span></li>
+        </ol>
+        <p class="tipl">🔄 <b>⟲ ⟳ 버튼</b>으로 보는 방향을 돌려 홀컵 쪽을 본 다음 치세요. 오른쪽 위 <b>작은 지도</b>와 <b>‘전체 코스 보기’</b> 버튼으로 길을 미리 볼 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+  <div class="hpg">
+    <h3>2. 영어 문제로 도움 받기</h3>
+    <div class="cards">
+      <div class="card"><span class="ic">🧢</span><b class="t">캐디 퀴즈</b>홀이 시작되면 나와요. 맞히면 <span class="gain">조준 가이드선</span>이 켜지고 <span class="gain">+1점</span></div>
+      <div class="card"><span class="ic">❓</span><b class="t">물음표 상자</b>공이 상자를 지나가면 문제가 나와요. 맞히면 <span class="gain">+2점</span></div>
+      <div class="card"><span class="ic">💦</span><b class="t">구조 퀴즈</b>물·용암·블랙홀에 빠지면 나와요. 맞히면 <span class="gain">벌타 없음</span>, 틀리면 <span class="loss">+1타</span></div>
+      <div class="card"><span class="ic">🔁</span><b class="t">멀리건</b>위쪽 멀리건 버튼. 홀마다 한 번! 맞히면 <span class="gain">방금 친 샷을 취소</span>하고 다시 쳐요</div>
+      <div class="card"><span class="ic">📗</span><b class="t">영어 문제 창고</b>오른쪽 칸에서 언제든 풀 수 있어요. 정답마다 <span class="gain">+1점</span></div>
+      <div class="card"><span class="ic">🎟️</span><b class="t">공 교환권</b>문제를 <b class="tkN">3</b>개 맞힐 때마다 생겨요. 랜덤 뽑기나 친구와 공 바꾸기!</div>
+    </div>
+    <p class="tipl">⭐ 가끔 <b>이벤트</b>가 생겨요: 돌풍(바람이 공을 밀어요), 홀컵 자석(홀컵이 커져요), 골든 타임(영어 점수 2배), 보물 상자, 스피드 퀴즈.</p>
+  </div>
+  <div class="hpg">
+    <h3>3. 점수와 시간</h3>
+    <p style="margin:0 0 6px;font-size:clamp(15px,1.5vw,18px)"><b>파</b>는 그 홀의 기준 타수예요. 파보다 적게 치고 넣을수록 점수가 커요. <b>최종 점수 = 골프 점수 + 영어 점수</b></p>
+    <table class="sc"><tr><td>홀인원<br>(1타)</td><td>이글<br>(파−2)</td><td>버디<br>(파−1)</td><td>파</td><td>보기<br>(파+1)</td><td>더블 보기<br>(파+2)</td><td>트리플<br>(파+3)</td><td>그보다 많이</td><td>시간 초과</td></tr>
+      <tr><td style="color:#2c7f1d">+5</td><td style="color:#2c7f1d">+4</td><td style="color:#2c7f1d">+3</td><td style="color:#2c7f1d">+2</td><td style="color:#2c7f1d">+1</td><td>0</td><td style="color:#c23a2b">−1</td><td style="color:#c23a2b">−2</td><td style="color:#c23a2b">−3</td></tr></table>
+    <div class="cards" style="margin-top:10px">
+      <div class="card"><span class="ic">⏱️</span><b class="t">제한 시간</b>홀마다 시간이 정해져 있어요. 시간 안에 넣지 못하면 <span class="loss">−3점</span></div>
+      <div class="card"><span class="ic">💥</span><b class="t">공끼리 부딪히기</b>친구 공과 부딪히면 튕기고 밀려요. 조심!</div>
+      <div class="card"><span class="ic">👀</span><b class="t">먼저 넣었다면</b>아직 치는 친구 경기를 볼 수 있어요. 기다리는 동안 영어 문제도 계속 풀어요</div>
+    </div>
+  </div>
+  <div class="hnav"><button class="btn blue" id="howPrev">◀ 이전</button><button class="btn" id="howNext">다음 ▶</button></div>
+</div></div>
+
 
 <script src="/socket.io/socket.io.js"></script>
 <script src="/shared.js"></script>
@@ -608,7 +713,7 @@ socket.on('bank',b=>renderBank(b));
 socket.on('bres',r=>{if(!bankQ||bankQ.id!==r.id)return;sfxP(r.ok?'quiz_correct':'quiz_incorrect',.7);markOpts('#bankQ','data-b',r.a,bankQ.ans);$('#bankMsg').innerHTML=`<img class="bok" src="img/ui4/quiz-${r.ok?'correct':'try-again'}.webp" alt="${r.ok?'Correct!':'Try again!'}">`+(r.ok?`+${r.g}점`:'4초 뒤 다음 문제');setTimeout(newBank,r.ok?700:4000)});
 
 function route(){if(!role||!ROOM)return;const ph=ROOM.phase;
- if(role==='stu')show(ph==='lobby'?'lobby':'play');
+ if(role==='stu'){show(ph==='lobby'?'lobby':'play');if(ph==='lobby'&&!window.__howSeen){window.__howSeen=1;try{if(!sessionStorage.getItem('golfHow')){sessionStorage.setItem('golfHow','1');howOpen()}}catch(e){howOpen()}}}
  if(role==='gal'){show('gal');$('#galLobby').style.display=ph==='lobby'?'flex':'none';$('#galPlay').style.display=ph==='lobby'?'none':'grid'}
  if(role==='tch')show('tch')}
 
@@ -862,11 +967,38 @@ function loop(){fr++;
   if(v==='v-play'||v==='v-gal')countdown(ST.l,ST.ph);
   if(v==='v-gal'&&musEl&&musOn&&ST.map!==musMap)music(ST.map);
   if(v==='v-play'){const sid=specUpdate();drawAny(cvS,false,follow3d()||sid!=null?'follow':'overview',sid);$('#hMap').textContent=`${m.icon} ${m.name} · ${m.lv}`;$('#hPar').textContent=m.par;$('#hTime').textContent=fmt(ST.l);setEv($('#evStu'));if(!bankQ&&fr%30==0)newBank()}
-  if(v==='v-gal'&&ROOM.phase!=='lobby'){drawAny($('#cvGal'),true,'tv');$('#gMap').textContent=`${m.icon} ${m.name} · ${m.lv} · 파 ${m.par}`;$('#gHole').textContent=`홀 ${ST.hole+1} / ${ROOM.settings.order.length} · ${UNITS[ROOM.settings.unit-1]||'전 단원 섞기'}`;$('#gTime').textContent=fmt(ST.l);setEv($('#evGal'))}
-  if(v==='v-tch'){drawAny($('#cvTch'),true,'teacher');const pz=ST.ph==='paused',cp=$('#cPause');if(cp.dataset.p!==String(pz)){cp.dataset.p=String(pz);cp.querySelector('img').src=`img/ui3/tc-${pz?'resume':'pause'}.webp`;cp.querySelector('span').textContent=pz?'재개':'일시정지'}}}
+  if(v==='v-gal'&&ROOM.phase!=='lobby'){{const wf=watchPick('Gal');drawAny($('#cvGal'),true,wf!=null?'follow':'tv',wf)}$('#gMap').textContent=`${m.icon} ${m.name} · ${m.lv} · 파 ${m.par}`;$('#gHole').textContent=`홀 ${ST.hole+1} / ${ROOM.settings.order.length} · ${UNITS[ROOM.settings.unit-1]||'전 단원 섞기'}`;$('#gTime').textContent=fmt(ST.l);setEv($('#evGal'))}
+  if(v==='v-tch'){{const wf=watchPick('Tch');drawAny($('#cvTch'),true,wf!=null?'follow':'teacher',wf)}const pz=ST.ph==='paused',cp=$('#cPause');if(cp.dataset.p!==String(pz)){cp.dataset.p=String(pz);cp.querySelector('img').src=`img/ui3/tc-${pz?'resume':'pause'}.webp`;cp.querySelector('span').textContent=pz?'재개':'일시정지'}}}
  else if(v==='v-tch'&&ROOM&&fr%30==0&&!use3d()){const bi=img(`img/course/${ROOM.settings.order[0]}.webp`);if(ok(bi))$('#cvTch').getContext('2d').drawImage(bi,0,0,1000,563)}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
+
+/* ---------- 교사·TV: 학생 시점으로 보기 ---------- */
+const WATCH={Gal:{m:'all',id:null,t:0,lost:0},Tch:{m:'all',id:null,t:0,lost:0}};
+function watchList(){if(!ST||!ROOM)return[];const live=new Set(ST.p.filter(q=>!q[4]).map(q=>q[0]));return ROOM.players.filter(p=>live.has(p.id)).map(p=>p.id)}
+function watchOn(){return use3d()&&ST&&ROOM&&(ROOM.phase==='play'||ROOM.phase==='paused')&&ST.ph!=='end'}
+function watchStep(k,dir){const w=WATCH[k],L=watchList();if(!L.length){w.id=null;return}const i=L.indexOf(w.id);w.id=i<0?L[0]:L[(i+dir+L.length)%L.length];w.t=performance.now();w.lost=0}
+function watchPick(k){const w=WATCH[k],bar=$('#wb'+k),on=watchOn();
+ bar.classList.toggle('none',!on);bar.classList.toggle('one',w.m==='one');bar.classList.toggle('auto',w.m==='auto');
+ if(!on||w.m==='all')return null;const L=watchList(),now=performance.now();
+ if(!L.length)return null;
+ if(w.id==null||!L.includes(w.id)){/* 보던 학생이 공을 넣으면 1.5초 뒤 다음 학생으로 */if(w.id!=null&&!w.lost)w.lost=now;if(w.id==null||now-w.lost>1500)watchStep(k,1);}
+ else if(w.m==='auto'&&now-w.t>10000)watchStep(k,1);
+ const p=ROOM.players.find(q=>q.id===w.id),nm=p?`${p.n} 시점 · ${p.s}타`:'',el=bar.querySelector('.nm b');if(el.textContent!==nm)el.textContent=nm;
+ return L.includes(w.id)||w.lost?w.id:null}
+function watchSet(k,m,id){const w=WATCH[k];w.m=m;if(id!=null){w.id=id;w.t=performance.now();w.lost=0}else if(m!=='all'&&!watchList().includes(w.id))watchStep(k,1);else w.t=performance.now();
+ $('#wb'+k).querySelectorAll('[data-wm]').forEach(b=>b.classList.toggle('on',b.dataset.wm===m));if(k==='Tch'&&ROOM)renderTeacher()}
+document.querySelectorAll('.watchbar').forEach(bar=>{const k=bar.dataset.k;bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wm)watchSet(k,b.dataset.wm);if(b.dataset.wd){if(WATCH[k].m==='auto')watchSet(k,'one');watchStep(k,+b.dataset.wd)}})});
+/* ---------- 하는 방법 ---------- */
+let howPg=0;
+function howShow(i){const pgs=document.querySelectorAll('#howto .hpg');howPg=Math.max(0,Math.min(pgs.length-1,i));pgs.forEach((x,j)=>x.classList.toggle('on',j===howPg));document.querySelectorAll('#howDots i').forEach((x,j)=>x.classList.toggle('on',j===howPg));
+ $('#howPrev').style.visibility=howPg?'visible':'hidden';$('#howNext').textContent=howPg===pgs.length-1?'알겠어요! 👍':'다음 ▶'}
+function howOpen(){if(ROOM&&ROOM.settings)document.querySelectorAll('.tkN').forEach(x=>x.textContent=ROOM.settings.tkN);howShow(0);$('#howto').classList.add('on')}
+function howClose(){$('#howto').classList.remove('on')}
+$('#howPrev').onclick=()=>howShow(howPg-1);
+$('#howNext').onclick=()=>{if(howPg===document.querySelectorAll('#howto .hpg').length-1)howClose();else howShow(howPg+1)};
+document.addEventListener('click',e=>{if(e.target.closest('[data-how]'))howOpen();else if(e.target.id==='howto')howClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#howto').classList.contains('on'))howClose()});
 
 /* ---------- 교사 ---------- */
 $('#sUnit').innerHTML='<option value="0">전 단원 섞기</option>'+UNITS.map((u,i)=>`<option value="${i+1}">${u}</option>`).join('');
@@ -879,7 +1011,7 @@ $('#cEv').onclick=()=>ctl('event',{type:$('#sEv').value});
 $('#sBots').onchange=e=>ctl('bots',{n:+e.target.value});
 const sendSet=()=>ctl('settings',{s:{unit:+$('#sUnit').value,tkN:+$('#sTk').value,time:$('#sTime').value?+$('#sTime').value:null,evAuto:$('#sEvAuto').checked,chatOn:$('#sChat').checked,tradeOn:$('#sTrade').checked,ballHit:$('#sHit').checked,order:[...document.querySelectorAll('[data-m]:checked')].map(x=>+x.dataset.m)}});
 ['#sUnit','#sTk','#sTime','#sEvAuto','#sChat','#sTrade','#sHit'].forEach(s=>$(s).onchange=sendSet);$('#mapChecks').onchange=sendSet;
-$('#tTable').onclick=e=>{const b=e.target.closest('[data-kick]');if(!b)return;if(b.dataset.sure){ctl('kick',{id:+b.dataset.kick})}else{b.dataset.sure=1;b.textContent='정말?'}};
+$('#tTable').onclick=e=>{const wb=e.target.closest('[data-watch]');if(wb){const id=+wb.dataset.watch;watchSet('Tch',WATCH.Tch.m==='one'&&WATCH.Tch.id===id?'all':'one',WATCH.Tch.m==='one'&&WATCH.Tch.id===id?null:id);return}const b=e.target.closest('[data-kick]');if(!b)return;if(b.dataset.sure){ctl('kick',{id:+b.dataset.kick})}else{b.dataset.sure=1;b.textContent='정말?'}};
 const PH={lobby:'대기실',spin:'공 뽑는 중',play:'홀 진행 중',paused:'일시정지',end:'홀 종료 (다음 홀로!를 눌러요)',final:'게임 끝 · 시상대'};
 function renderTeacher(){const r=ROOM,s=r.settings;$('#tClsName').textContent=r.cls;
  $('#tState').textContent=`상태: ${PH[r.phase]} · ${r.holeIdx+1}/${s.order.length}홀 ${MAPS[r.map].icon} ${MAPS[r.map].name} · 접속 ${r.players.filter(p=>p.c&&!p.bot).length}명`;
@@ -887,7 +1019,7 @@ function renderTeacher(){const r=ROOM,s=r.settings;$('#tClsName').textContent=r.
  $('#sEvAuto').checked=s.evAuto;$('#sChat').checked=s.chatOn;$('#sTrade').checked=s.tradeOn;$('#sHit').checked=s.ballHit;
  document.querySelectorAll('[data-m]').forEach(x=>{x.checked=s.order.includes(+x.dataset.m);x.disabled=r.phase!=='lobby'});
  $('#cStart').disabled=!(r.phase==='lobby'||r.phase==='final');$('#cHole').disabled=r.phase!=='end';
- $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td>${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
+ $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td><button class="watchbtn${WATCH.Tch.m!=='all'&&WATCH.Tch.id===p.id?' on':''}" data-watch="${p.id}" title="미니 코스에서 이 학생 시점으로 보기">👀</button> ${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
 $('#fsBtn').onclick=()=>{try{$('#v-gal').requestFullscreen().catch(()=>{})}catch(e){}};
 }
 </script>
