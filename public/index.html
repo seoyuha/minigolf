@@ -382,51 +382,37 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 #wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:10px 0 2px;justify-content:center;gap:8px}
 .watchbtn{font:inherit;font-family:Jua;font-size:13px;border:2px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:2px 8px;cursor:pointer;min-height:30px}
 .watchbtn.on{background:#2f7fd0;color:#fff;border-color:#1d4f87}
-/* ===== 하는 방법 ===== */
-.howto{position:fixed;inset:0;z-index:60;background:rgba(30,18,6,.62);display:none;align-items:center;justify-content:center;padding:2vh 2vw}
+/* ===== 하는 방법 (유하 그래픽 img/howto) ===== */
+.howto{position:fixed;inset:0;z-index:60;background:rgba(30,18,6,.62);display:none;align-items:center;justify-content:center;padding:1vh 1vw}
 .howto.on{display:flex}
-.howto .hbox{width:min(1040px,100%);max-height:96vh;overflow:auto;display:flex;flex-direction:column;gap:10px}
-.howto .htop{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.howto .hdots{display:flex;gap:6px}.howto .hdots i{width:14px;height:14px;border-radius:50%;background:var(--line);display:block}.howto .hdots i.on{background:var(--green)}
-.howto .hpg{display:none}.howto .hpg.on{display:block}
-.howto h3{font-family:Jua;font-size:clamp(20px,2.4vw,28px);margin:0 0 6px;color:var(--ink)}
-.howto .hrow{display:grid;grid-template-columns:minmax(220px,36%) 1fr;gap:16px;align-items:center}
-.howto ol{margin:0;padding-left:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.howto ol li{display:flex;gap:10px;align-items:flex-start;font-size:clamp(15px,1.6vw,19px);line-height:1.4}
-.howto ol li>b.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-family:Jua;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 0 var(--green2)}
-.howto .em{color:#d2462f;font-weight:700}
-.howto .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.howto .card{background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px;font-size:clamp(14px,1.4vw,17px);line-height:1.4}
-.howto .card .ic{font-size:30px;line-height:1;display:block;margin-bottom:4px}
-.howto .card b.t{font-family:Jua;font-size:clamp(16px,1.6vw,19px);display:block;color:var(--ink)}
-.howto .card .gain{color:#2c7f1d;font-weight:700}.howto .card .loss{color:#c23a2b;font-weight:700}
-.howto table.sc{border-collapse:separate;border-spacing:4px;width:100%;font-family:Jua;text-align:center}
-.howto table.sc td{background:#fff;border:2px solid var(--line);border-radius:10px;padding:6px 4px;font-size:clamp(13px,1.4vw,17px)}
-.howto table.sc tr:first-child td{background:var(--cream2)}
-.howto .hnav{display:flex;justify-content:center;gap:12px;margin-top:4px}
-.howto .hnav .btn{min-width:150px}
-.howto .tipl{margin:8px 0 0;background:#fffbe9;border:2px dashed var(--wood);border-radius:12px;padding:8px 12px;font-size:clamp(14px,1.4vw,17px)}
-/* 공 치기 그림 */
-.demo{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;border:5px solid var(--wood);background:linear-gradient(#9fd7ff 0 18%,#6cc35a 18%,#4fa83f);box-shadow:0 5px 0 var(--wood2)}
-.demo .lane{position:absolute;left:30%;right:30%;top:14%;bottom:0;background:repeating-linear-gradient(#78d064 0 22px,#6cc35a 22px 44px);border-left:6px solid #b07a40;border-right:6px solid #b07a40}
-.demo .flag{position:absolute;left:50%;top:16%;transform:translateX(-50%);font-size:34px}
-.demo .cup{position:absolute;left:50%;top:27%;width:26px;height:10px;margin-left:-13px;border-radius:50%;background:#1f3a12}
-.demo .ball{position:absolute;left:50%;top:66%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ddd 60%,#aaa);box-shadow:0 3px 3px rgba(0,0,0,.3);animation:dball 3.6s infinite}
-.demo .pull{position:absolute;left:50%;top:66%;width:6px;margin-left:-3px;height:0;background:repeating-linear-gradient(#fff 0 6px,transparent 6px 11px);animation:dpull 3.6s infinite}
-.demo .arw{position:absolute;left:50%;top:66%;width:0;height:0;margin:-46px 0 0 -12px;border:12px solid transparent;border-bottom:22px solid #ffd23f;border-top:0;opacity:0;animation:darw 3.6s infinite;filter:drop-shadow(0 2px 0 #a07000)}
-.demo .hand{position:absolute;left:50%;top:66%;font-size:40px;margin:-4px 0 0 -14px;animation:dhand 3.6s infinite}
-.demo .pw{position:absolute;left:8%;right:8%;bottom:5%;height:14px;border-radius:8px;background:#fff8;border:3px solid #fff}
-.demo .pw i{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#ffd23f,#ff7a3b);animation:dpw 3.6s infinite}
-.demo .lbl{position:absolute;left:0;right:0;top:3%;text-align:center;font-family:Jua;color:#fff;font-size:17px;text-shadow:0 2px 0 rgba(0,0,0,.35);animation:dlbl 3.6s infinite}
-@keyframes dhand{0%,8%{transform:translateY(0);opacity:0}14%{opacity:1;transform:translateY(0)}45%,55%{transform:translateY(80px);opacity:1}60%,100%{transform:translateY(80px);opacity:0}}
-@keyframes dpull{0%,14%{height:0}45%,56%{height:80px}57%,100%{height:0}}
-@keyframes dpw{0%,14%{width:0}45%,56%{width:72%}62%,100%{width:0}}
-@keyframes darw{0%,20%{opacity:0}30%,56%{opacity:1}58%,100%{opacity:0}}
-@keyframes dball{0%,56%{transform:translateY(0)}84%,92%{transform:translateY(-140px) scale(.8)}96%{transform:translateY(-140px) scale(0)}100%{transform:translateY(0) scale(1)}}
-@keyframes dlbl{0%,12%{content:''}}
-.howbtn{position:absolute;top:84%;transform:translateX(-50%);border:0;cursor:pointer;font-family:Jua;font-size:2.3cqw;color:#fff;padding:.6cqw 2cqw .9cqw;border-radius:999px;background:linear-gradient(#6cc447,#3f962a);box-shadow:0 .4cqw 0 #2b6b1a,0 .6cqw .6cqw rgba(0,0,0,.25);border:.3cqw solid #fff8;text-shadow:0 .2cqw 0 rgba(0,0,0,.25);white-space:nowrap}
-.hudhelp{font:inherit;font-family:Jua;font-size:16px;border:3px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--wood2);min-height:44px;white-space:nowrap}
-@media(max-width:760px){.howto .hrow{grid-template-columns:1fr}.howto .demo{max-width:240px;margin:0 auto}.howto .cards{grid-template-columns:1fr 1fr}}
+.howto .hbox{position:relative;width:min(1080px,98vw,calc(97vh*1100/700));aspect-ratio:1100/700;background:url(img/howto/help_panel.webp) 0 0/100% 100% no-repeat;container-type:inline-size;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35));color:var(--ink)}
+.howto .htitle{position:absolute;left:50%;top:12.5%;width:40%;transform:translateX(-50%);z-index:2;pointer-events:none}
+.howto .hin{position:absolute;left:7.8%;right:7.5%;top:29.5%;bottom:12%;overflow:hidden}
+.howto .hpg{display:none;height:100%;flex-direction:column;gap:.9cqw}.howto .hpg.on{display:flex}
+.howto h3{font-family:Jua;font-size:2.3cqw;margin:0;line-height:1.1}
+.howto .shots{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.howto figure{margin:0;text-align:center}.howto figure img{width:76%;display:block;margin:0 auto .4cqw;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.2))}
+.howto figcaption{font-size:1.32cqw;line-height:1.38}.howto figcaption b{display:block;font-family:Jua;font-weight:400;font-size:1.75cqw;color:#c2461f;margin-bottom:.2cqw}
+.howto .tipl{margin:0;background:#fffbe9cc;border:.2cqw dashed var(--wood);border-radius:1.2cqw;padding:.6cqw 1.2cqw;font-size:1.32cqw;line-height:1.4}
+.howto .hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:.4cqw 1.2cqw}
+.howto .hcard{position:relative;aspect-ratio:320/180;background:url(img/howto/help_card.webp) 0 0/100% 100% no-repeat}
+.howto .hcard>img{position:absolute;left:6.5%;top:35%;width:23%;filter:drop-shadow(0 .2cqw .2cqw rgba(0,0,0,.2))}
+.howto .hcard>div{position:absolute;left:36.5%;right:7.5%;top:35%;bottom:15%;display:flex;flex-direction:column;justify-content:center;font-size:1.16cqw;line-height:1.32}
+.howto .hcard>div>b:first-child{font-family:Jua;font-weight:400;font-size:1.5cqw;margin-bottom:.15cqw;color:var(--ink)}
+.howto .hcard em,.howto .hcard i{white-space:nowrap}.howto .hcard em{font-style:normal;color:#2c7f1d;font-weight:700}.howto .hcard i{font-style:normal;color:#c23a2b;font-weight:700}
+.howto .hlead{margin:0;font-size:1.4cqw}
+.howto table.sc{border-collapse:separate;border-spacing:.35cqw;width:100%;font-family:Jua;text-align:center;margin:-.35cqw 0}
+.howto table.sc td{background:#fff;border:.18cqw solid var(--line);border-radius:.8cqw;padding:.35cqw .2cqw;font-size:1.25cqw;line-height:1.15}
+.howto table.sc tr:first-child td{background:var(--cream2)}.howto table.sc td.g{color:#2c7f1d;font-size:1.6cqw}.howto table.sc td.r{color:#c23a2b;font-size:1.6cqw}
+.howto .hnav{position:absolute;left:0;right:0;bottom:3.2%;display:flex;justify-content:center;align-items:center;gap:2cqw;z-index:2}
+.howto .hnav .btn{min-width:13cqw;font-size:1.7cqw;min-height:0;height:4.4cqw}
+.howto .hdots{display:flex;gap:.7cqw}.howto .hdots i{width:2.2cqw;height:2.2cqw;display:block;background:url(img/howto/dot_inactive.webp) 0 0/100% 100%}.howto .hdots i.on{background-image:url(img/howto/dot_active.webp)}
+.howbtn{position:absolute;top:83%;transform:translateX(-50%);border:0;background:none;padding:0;cursor:pointer;width:22cqw;filter:drop-shadow(0 .4cqw .3cqw rgba(0,0,0,.3))}.howbtn img{width:100%;display:block}
+.hudhelp{border:0;background:none;padding:0;cursor:pointer;min-height:44px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}.hudhelp img{height:50px;display:block}
+@media(max-width:700px),(max-height:420px){.howto .hbox{aspect-ratio:auto;width:96vw;max-height:94vh;overflow:auto;background:var(--cream);border:5px solid var(--wood);border-radius:20px;container-type:normal;padding:12px}
+ .howto .htitle,.howto .hin,.howto .hnav{position:static;transform:none}.howto .htitle{width:min(70%,320px);margin:0 auto 8px;display:block}.howto .hin{overflow:visible}
+ .howto h3{font-size:18px}.howto .shots,.howto .hcards{grid-template-columns:1fr 1fr}.howto figcaption,.howto .tipl,.howto .hcard>div,.howto .hlead,.howto table.sc td{font-size:13px}.howto figcaption b,.howto .hcard>div>b:first-child{font-size:15px}
+ .howto .hnav{margin-top:10px}.howto .hnav .btn{font-size:15px;height:44px;min-width:100px}.howto .hdots i{width:18px;height:18px}}
 
 .tchwatch .course{border-width:5px}
 #tchFs{font-size:15px;padding:4px 12px;min-height:36px}
@@ -496,7 +482,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
     <div class="ov lbcnt" id="lbCount" style="left:57.8%;top:39.6%;width:13.6%;height:10%"></div>
     <div class="ov lbtiles" id="lobbyFriends" style="left:22.1%;top:53.6%;width:55.8%;height:14.4%"></div>
     <div class="ov lbnotice" id="lobbyMsg" style="left:32.8%;top:71.8%;width:38%;height:6.6%">선생님이 시작하면 골프공이 랜덤으로 정해져요!</div>
-    <button class="howbtn" data-how style="left:36%">❓ 하는 방법</button><button class="dexbtn" id="dexBtn" aria-expanded="false" style="left:62%"><img src="img/ui2/btn_catalog.webp" alt="도감 보기"></button>
+    <button class="howbtn" data-how style="left:36%" aria-label="하는 방법"><img src="img/howto/help_button.webp" alt=""></button><button class="dexbtn" id="dexBtn" aria-expanded="false" style="left:62%"><img src="img/ui2/btn_catalog.webp" alt="도감 보기"></button>
   </div>
   <div id="dexWrap" class="panel" style="display:none;max-width:1100px;margin:16px auto 0">
     <div class="ribbon">📖 골프공 도감 (40종)</div>
@@ -512,7 +498,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
   <div class="hud">
     <span class="pill"><img class="ic" src="img/ui3/info-flag.webp" alt=""><span id="hMap"></span></span><span class="pill"><img class="ic" src="img/ui3/info-club.webp" alt="">타수 <b id="hStroke">0</b> / 파 <span id="hPar"></span></span>
     <span class="pill"><img class="ic" src="img/ui3/info-clock.webp" alt="남은 시간"><b id="hTime">0:00</b></span><span class="pill"><img class="ic" src="img/ui3/info-ball.webp" alt="">내 공 <img id="hBall" alt=""></span><span class="pill"><img class="ic" src="img/ui3/info-medal.webp" alt="">지금 <b id="hRank">-</b>등</span>
-    <button class="ibtn sndbtn" id="sndBtn" aria-label="소리 켜기/끄기"><img src="img/ui2/sound_on.webp" alt=""></button><script>try{if(localStorage.getItem('golfSnd')==='0')document.currentScript.previousElementSibling.firstChild.src='img/ui2/sound_off.webp'}catch(e){}</script><button class="hudhelp" data-how aria-label="하는 방법">❓ 방법</button><button class="ibtn hbtn" id="mulBtn"><img src="img/ui2/btn_mulligan.webp" alt="멀리건 퀴즈"></button>
+    <button class="ibtn sndbtn" id="sndBtn" aria-label="소리 켜기/끄기"><img src="img/ui2/sound_on.webp" alt=""></button><script>try{if(localStorage.getItem('golfSnd')==='0')document.currentScript.previousElementSibling.firstChild.src='img/ui2/sound_off.webp'}catch(e){}</script><button class="hudhelp" data-how aria-label="하는 방법"><img src="img/howto/help_button.webp" alt=""></button><button class="ibtn hbtn" id="mulBtn"><img src="img/ui2/btn_mulligan.webp" alt="멀리건 퀴즈"></button>
   </div>
   <div class="grid">
     <div>
@@ -540,7 +526,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
     <div class="ov lbcnt" id="galCount" style="left:57.8%;top:39.6%;width:13.6%;height:10%"></div>
     <div class="ov lbtiles" id="galFriends" style="left:22.1%;top:53.6%;width:55.8%;height:14.4%"></div>
     <div class="ov lbnotice" style="left:32.8%;top:71.8%;width:38%;height:6.6%;font-size:1.5cqw">태블릿에서 <b id="galUrl" style="color:#1d5fb3;margin:0 .4cqw"></b> 접속 → 반 코드 입력</div>
-    <button class="howbtn" data-how style="left:50%;top:84%">❓ 하는 방법 보기</button><div class="ov" id="galCls" style="left:3%;top:4%;padding:.6cqw 1.6cqw;font-size:2cqw;background:#fff8e8ee;border:.3cqw solid #b07a40;border-radius:999px"></div>
+    <button class="howbtn" data-how style="left:50%;top:83%" aria-label="하는 방법 보기"><img src="img/howto/help_button.webp" alt=""></button><div class="ov" id="galCls" style="left:3%;top:4%;padding:.6cqw 1.6cqw;font-size:2cqw;background:#fff8e8ee;border:.3cqw solid #b07a40;border-radius:999px"></div>
   </div></div>
   <div id="galPlay" class="tv3">
     <aside class="panel" data-frame="frame_red"><div class="ribbon orange"><img src="img/ui/icons_trophy.webp" alt="">실시간 랭킹</div><ol class="rank" id="rkGal"></ol></aside>
@@ -603,47 +589,44 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 </section>
 </main>
 <!-- 하는 방법 -->
-<div class="howto" id="howto" role="dialog" aria-modal="true" aria-labelledby="howTitle"><div class="panel hbox">
-  <div class="htop"><div class="ribbon" id="howTitle">⛳ 게임 하는 방법</div><div class="hdots" id="howDots"><i class="on"></i><i></i><i></i></div></div>
+<div class="howto" id="howto" role="dialog" aria-modal="true" aria-label="게임 하는 방법"><div class="hbox">
+  <img class="htitle" src="img/howto/help_title.webp" alt="HOW TO PLAY · 게임 하는 방법">
+  <div class="hin">
   <div class="hpg on">
     <h3>1. 공을 앞으로 보내는 방법</h3>
-    <div class="hrow">
-      <div class="demo" aria-hidden="true"><div class="lane"></div><div class="cup"></div><div class="flag">⛳</div><div class="pull"></div><div class="arw"></div><div class="ball"></div><div class="hand">👆</div><div class="pw"><i></i></div><div class="lbl">꾹 → 아래로 당기기 → 놓기!</div></div>
-      <div>
-        <ol>
-          <li><b class="n">1</b><span>코스 화면 아무 곳이나 손가락으로 <b class="em">꾹 누르세요.</b></span></li>
-          <li><b class="n">2</b><span>누른 채로 <b class="em">아래로(내 쪽으로) 당기세요.</b> 많이 당길수록 세게 나가요. 아래 <b>힘 막대</b>와 노란 화살표를 보세요.</span></li>
-          <li><b class="n">3</b><span><b class="em">손을 떼면</b> 공이 앞으로 굴러가요. 새총처럼 <b>당긴 쪽의 반대쪽</b>으로 가요. 왼쪽 아래로 당기면 오른쪽 앞으로 가요.</span></li>
-          <li><b class="n">4</b><span>공이 <b>완전히 멈추면</b> 다시 칠 수 있어요. 홀컵(⛳)에 넣으면 그 홀은 끝!</span></li>
-        </ol>
-        <p class="tipl">🔄 <b>⟲ ⟳ 버튼</b>으로 보는 방향을 돌려 홀컵 쪽을 본 다음 치세요. 오른쪽 위 <b>작은 지도</b>와 <b>‘전체 코스 보기’</b> 버튼으로 길을 미리 볼 수 있어요.</p>
-      </div>
+    <div class="shots">
+      <figure><img src="img/howto/shot_touch.webp" alt=""><figcaption><b>꾹 누르기</b>코스 화면 아무 곳이나 손가락으로 꾹 눌러요.</figcaption></figure>
+      <figure><img src="img/howto/shot_pull.webp" alt=""><figcaption><b>아래로 당기기</b>누른 채 내 쪽으로 당겨요. 많이 당길수록 힘 막대가 차고 세게 나가요.</figcaption></figure>
+      <figure><img src="img/howto/shot_release.webp" alt=""><figcaption><b>손 떼기</b>손을 떼면 공이 앞으로 슝! 공이 멈추면 다시 쳐요.</figcaption></figure>
+      <figure><img src="img/howto/shot_direction.webp" alt=""><figcaption><b>방향은 새총처럼</b>당긴 쪽의 반대로 가요. 왼쪽 아래로 당기면 오른쪽 앞으로!</figcaption></figure>
     </div>
+    <p class="tipl">🔄 <b>⟲ ⟳ 버튼</b>으로 홀컵 쪽을 바라본 다음 치세요. 오른쪽 위 <b>작은 지도</b>와 <b>‘전체 코스 보기’</b>로 길을 미리 볼 수 있어요.</p>
   </div>
   <div class="hpg">
     <h3>2. 영어 문제로 도움 받기</h3>
-    <div class="cards">
-      <div class="card"><span class="ic">🧢</span><b class="t">캐디 퀴즈</b>홀이 시작되면 나와요. 맞히면 <span class="gain">조준 가이드선</span>이 켜지고 <span class="gain">+1점</span></div>
-      <div class="card"><span class="ic">❓</span><b class="t">물음표 상자</b>공이 상자를 지나가면 문제가 나와요. 맞히면 <span class="gain">+2점</span></div>
-      <div class="card"><span class="ic">💦</span><b class="t">구조 퀴즈</b>물·용암·블랙홀에 빠지면 나와요. 맞히면 <span class="gain">벌타 없음</span>, 틀리면 <span class="loss">+1타</span></div>
-      <div class="card"><span class="ic">🔁</span><b class="t">멀리건</b>위쪽 멀리건 버튼. 홀마다 한 번! 맞히면 <span class="gain">방금 친 샷을 취소</span>하고 다시 쳐요</div>
-      <div class="card"><span class="ic">📗</span><b class="t">영어 문제 창고</b>오른쪽 칸에서 언제든 풀 수 있어요. 정답마다 <span class="gain">+1점</span></div>
-      <div class="card"><span class="ic">🎟️</span><b class="t">공 교환권</b>문제를 <b class="tkN">3</b>개 맞힐 때마다 생겨요. 랜덤 뽑기나 친구와 공 바꾸기!</div>
+    <div class="hcards">
+      <div class="hcard"><img src="img/howto/icon_caddie_quiz.webp" alt=""><div><b>캐디 퀴즈</b><span>홀이 시작되면 나와요. 맞히면 <em>조준 가이드선</em>이 켜지고 <em>+1점</em></span></div></div>
+      <div class="hcard"><img src="img/howto/icon_question_box.webp" alt=""><div><b>물음표 상자</b><span>공이 상자를 지나가면 문제가 나와요. 맞히면 <em>+2점</em></span></div></div>
+      <div class="hcard"><img src="img/howto/icon_rescue_quiz.webp" alt=""><div><b>구조 퀴즈</b><span>물·용암·블랙홀에 빠지면 나와요. 맞히면 <em>벌타 없음</em>, 틀리면 <i>+1타</i></span></div></div>
+      <div class="hcard"><img src="img/howto/icon_mulligan.webp" alt=""><div><b>멀리건</b><span>홀마다 한 번! 맞히면 <em>방금 친 샷을 취소</em>하고 다시 쳐요</span></div></div>
+      <div class="hcard"><img src="img/howto/icon_english_warehouse.webp" alt=""><div><b>영어 문제 창고</b><span>오른쪽 칸에서 언제든 풀어요. 정답마다 <em>+1점</em></span></div></div>
+      <div class="hcard"><img src="img/howto/icon_exchange_ticket.webp" alt=""><div><b>공 교환권</b><span>문제를 <b class="tkN">3</b>개 맞힐 때마다 생겨요. 랜덤 뽑기나 친구와 바꾸기!</span></div></div>
     </div>
-    <p class="tipl">⭐ 가끔 <b>이벤트</b>가 생겨요: 돌풍(바람이 공을 밀어요), 홀컵 자석(홀컵이 커져요), 골든 타임(영어 점수 2배), 보물 상자, 스피드 퀴즈.</p>
   </div>
   <div class="hpg">
     <h3>3. 점수와 시간</h3>
-    <p style="margin:0 0 6px;font-size:clamp(15px,1.5vw,18px)"><b>파</b>는 그 홀의 기준 타수예요. 파보다 적게 치고 넣을수록 점수가 커요. <b>최종 점수 = 골프 점수 + 영어 점수</b></p>
-    <table class="sc"><tr><td>홀인원<br>(1타)</td><td>이글<br>(파−2)</td><td>버디<br>(파−1)</td><td>파</td><td>보기<br>(파+1)</td><td>더블 보기<br>(파+2)</td><td>트리플<br>(파+3)</td><td>그보다 많이</td><td>시간 초과</td></tr>
-      <tr><td style="color:#2c7f1d">+5</td><td style="color:#2c7f1d">+4</td><td style="color:#2c7f1d">+3</td><td style="color:#2c7f1d">+2</td><td style="color:#2c7f1d">+1</td><td>0</td><td style="color:#c23a2b">−1</td><td style="color:#c23a2b">−2</td><td style="color:#c23a2b">−3</td></tr></table>
-    <div class="cards" style="margin-top:10px">
-      <div class="card"><span class="ic">⏱️</span><b class="t">제한 시간</b>홀마다 시간이 정해져 있어요. 시간 안에 넣지 못하면 <span class="loss">−3점</span></div>
-      <div class="card"><span class="ic">💥</span><b class="t">공끼리 부딪히기</b>친구 공과 부딪히면 튕기고 밀려요. 조심!</div>
-      <div class="card"><span class="ic">👀</span><b class="t">먼저 넣었다면</b>아직 치는 친구 경기를 볼 수 있어요. 기다리는 동안 영어 문제도 계속 풀어요</div>
+    <p class="hlead"><b>파</b>는 그 홀의 기준 타수예요. 적게 치고 넣을수록 점수가 커요. <b>최종 점수 = 골프 점수 + 영어 점수</b></p>
+    <table class="sc"><tr><td>홀인원<br>(1타)</td><td>이글<br>(파−2)</td><td>버디<br>(파−1)</td><td>파</td><td>보기<br>(파+1)</td><td>더블 보기<br>(파+2)</td><td>트리플<br>(파+3)</td><td>그보다<br>많이</td><td>시간<br>초과</td></tr>
+      <tr><td class="g">+5</td><td class="g">+4</td><td class="g">+3</td><td class="g">+2</td><td class="g">+1</td><td>0</td><td class="r">−1</td><td class="r">−2</td><td class="r">−3</td></tr></table>
+    <div class="hcards">
+      <div class="hcard"><img src="img/howto/icon_time_limit.webp" alt=""><div><b>제한 시간</b><span>홀마다 시간이 정해져 있어요. 시간 안에 못 넣으면 <i>−3점</i></span></div></div>
+      <div class="hcard"><img src="img/howto/icon_ball_collision.webp" alt=""><div><b>공끼리 부딪히기</b><span>친구 공과 부딪히면 튕기고 밀려요. 조심!</span></div></div>
+      <div class="hcard"><img src="img/howto/icon_spectate_friend.webp" alt=""><div><b>먼저 넣었다면</b><span>아직 치는 친구 경기를 볼 수 있어요. 영어 문제도 계속 풀어요</span></div></div>
     </div>
+    <p class="tipl">⭐ 가끔 <b>이벤트</b>: 돌풍(바람이 공을 밀어요), 홀컵 자석(홀컵이 커져요), 골든 타임(영어 점수 2배), 보물 상자, 스피드 퀴즈</p>
   </div>
-  <div class="hnav"><button class="btn blue" id="howPrev">◀ 이전</button><button class="btn" id="howNext">다음 ▶</button></div>
+  </div>
+  <div class="hnav"><button class="btn blue" id="howPrev">◀ 이전</button><span class="hdots" id="howDots"><i class="on"></i><i></i><i></i></span><button class="btn" id="howNext">다음 ▶</button></div>
 </div></div>
 
 
