@@ -379,7 +379,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .watchbar .nm{background:#fff8e8ee;border:3px solid var(--wood);border-radius:999px;padding:4px 12px;box-shadow:0 3px 0 var(--wood2);white-space:nowrap;font-size:16px}
 .watchbar .nm b{color:#2f7fd0}
 .watchbar.none{display:none}
-#wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:8px 0 2px;justify-content:center;gap:4px}#wbTch .seg button{font-size:13px;padding:3px 8px;min-height:32px}#wbTch .nb{width:32px;height:32px;font-size:13px}#wbTch .nm{font-size:13px;padding:3px 10px}
+#wbTch{position:relative;z-index:3;left:auto;bottom:auto;margin:10px 0 2px;justify-content:center;gap:8px}
 .watchbtn{font:inherit;font-family:Jua;font-size:13px;border:2px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:2px 8px;cursor:pointer;min-height:30px}
 .watchbtn.on{background:#2f7fd0;color:#fff;border-color:#1d4f87}
 /* ===== 하는 방법 ===== */
@@ -427,6 +427,17 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .howbtn{position:absolute;top:84%;transform:translateX(-50%);border:0;cursor:pointer;font-family:Jua;font-size:2.3cqw;color:#fff;padding:.6cqw 2cqw .9cqw;border-radius:999px;background:linear-gradient(#6cc447,#3f962a);box-shadow:0 .4cqw 0 #2b6b1a,0 .6cqw .6cqw rgba(0,0,0,.25);border:.3cqw solid #fff8;text-shadow:0 .2cqw 0 rgba(0,0,0,.25);white-space:nowrap}
 .hudhelp{font:inherit;font-family:Jua;font-size:16px;border:3px solid var(--wood);background:var(--cream);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;box-shadow:0 3px 0 var(--wood2);min-height:44px;white-space:nowrap}
 @media(max-width:760px){.howto .hrow{grid-template-columns:1fr}.howto .demo{max-width:240px;margin:0 auto}.howto .cards{grid-template-columns:1fr 1fr}}
+
+.tchwatch .course{border-width:5px}
+#tchFs{font-size:15px;padding:4px 12px;min-height:36px}
+.tchwatch:fullscreen{background:#2b1a0a;border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;padding:12px}
+.tchwatch:fullscreen .course{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto}
+.tchwatch:fullscreen>.row{width:min(100%,calc((100vh - 130px)*16/9));margin:0 auto 6px}
+
+.course>.pipwin{position:absolute;right:10px;top:10px;width:27%;aspect-ratio:16/9;z-index:6;border-width:4px;border-radius:12px;display:none;box-shadow:0 4px 0 var(--wood2),0 6px 14px rgba(0,0,0,.35);cursor:pointer}
+.course>.pipwin.on{display:block}
+.pipwin .pipmk{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #fff;background:#2f8fe0;box-shadow:0 0 0 3px #2f8fe088;animation:pipmk 1s ease-in-out infinite alternate;pointer-events:none}@keyframes pipmk{to{box-shadow:0 0 0 8px #2f8fe000}}
+.pipwin .piplbl{position:absolute;left:6px;top:4px;z-index:3;font-family:Jua;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -535,7 +546,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
     <aside class="panel" data-frame="frame_red"><div class="ribbon orange"><img src="img/ui/icons_trophy.webp" alt="">실시간 랭킹</div><ol class="rank" id="rkGal"></ol></aside>
     <div>
       <div class="panel" style="padding:10px 14px"><div class="holebar"><span class="pill"><img class="ic" src="img/ui3/info-flag.webp" alt=""><span id="gMap"></span></span><span class="pill"><img class="ic" src="img/ui3/info-hole.webp" alt=""><span id="gHole"></span></span><span class="timer" id="gTime">0:00</span></div>
-      <div class="course"><canvas id="cvGal" width="1000" height="563"></canvas><div class="watchbar none" id="wbGal" data-k="Gal"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><button id="musBtn" aria-label="배경음악 켜기/끄기"><img src="img/ui3/tv-music-off.webp" alt=""><span>음악 켜기</span></button><div class="windfx"></div><div class="ov3d"><img src="img/ui4/pause-pause-banner.webp" alt="잠깐 멈춤"></div><div class="evb" id="evGal"><img alt=""><span></span></div>
+      <div class="course"><canvas id="cvGal" width="1000" height="563"></canvas><div class="course pipwin" id="pipGal" aria-label="전체 코스 작은 창"><canvas width="1000" height="563"></canvas><span class="piplbl">🗺️ 전체 코스</span></div><div class="watchbar none" id="wbGal" data-k="Gal"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><button id="musBtn" aria-label="배경음악 켜기/끄기"><img src="img/ui3/tv-music-off.webp" alt=""><span>음악 켜기</span></button><div class="windfx"></div><div class="ov3d"><img src="img/ui4/pause-pause-banner.webp" alt="잠깐 멈춤"></div><div class="evb" id="evGal"><img alt=""><span></span></div>
         <div class="cd3"></div><div class="intro" id="inGal"><img class="c" alt=""><div class="cap"><img src="img/ui/banners_ready.webp" alt="Are you ready?"><div></div></div></div>
         <div class="modal" id="galOver"><div class="mbox bare" id="galBox" style="width:min(560px,100%)"></div></div></div></div>
       <div id="galFinal" style="display:none;margin-top:14px"></div>
@@ -562,6 +573,10 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
         </div>
         <p class="note" style="margin:0">‘다음 홀로!’를 한 번 누르면 홀 결과가 TV에 뜨고, 한 번 더 누르면 다음 홀이 시작돼요.</p>
       </div>
+      <div class="panel tchwatch" id="tchWatch">
+        <div class="row" style="justify-content:space-between;margin:0"><div class="ribbon orange">🎥 관전 화면</div><button class="watchbtn" id="tchFs" title="관전 화면을 전체 화면으로">⛶ 전체 화면</button></div>
+        <div class="course" id="tchCourse"><canvas id="cvTch" width="1000" height="563"></canvas><div class="course pipwin" id="pipTch" aria-label="전체 코스 작은 창"><canvas width="1000" height="563"></canvas><span class="piplbl">🗺️ 전체 코스</span></div></div><div class="watchbar none" id="wbTch" data-k="Tch"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div>
+      </div>
       <div class="panel">
         <div class="ribbon">⚙️ 게임 설정</div>
         <div class="row">
@@ -583,7 +598,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
         <div class="scroll"><table class="stack"><thead><tr><th>순위</th><th>이름</th><th>공</th><th>상태</th><th class="num">타수</th><th class="num">골프</th><th class="num">영어</th><th class="num">교환권</th><th class="num">합계</th><th></th></tr></thead><tbody id="tTable"></tbody></table></div>
       </div>
     </div>
-    <aside class="panel" data-frame="frame_red"><div class="ribbon orange">미니 코스</div><div class="course" style="border-width:4px"><canvas id="cvTch" width="1000" height="563"></canvas></div><div class="watchbar none" id="wbTch" data-k="Tch"><div class="seg"><button data-wm="all" class="on">🎥 전체</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><div class="ribbon purple" style="margin-top:12px">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
+    <aside class="panel" data-frame="frame_red"><div class="ribbon purple">⭐ 게임 이벤트</div><ul class="ticker" id="tTicker"></ul></aside>
   </div>
 </section>
 </main>
@@ -942,7 +957,7 @@ function countdown(l,ph){const k=Math.ceil(l);if(ph==='play'&&k>=1&&k<=3&&k!==cd
  if(cdGo&&!document.querySelector('.intro.on')){cdGo=0;if(ph==='play')cdShow('go')}}
 function draw3d(cv,mode,fid){if(!ST)return;const tk=Math.min(ST.tk+8,ST.tk+(performance.now()-stAt)/1000*60*(ST.ph==='play'?1:0));
  const host=cv.parentElement,fol=mode==='follow';host.classList.toggle('follow',fol);
- G3D.frame(cv,{ST,disp,trails,myPid,ME,tk,mode,followId:fid||null,names:new Map((ROOM?ROOM.players:[]).map(p=>[p.id,p.n])),shot:cv===cvS?shotInfo():null});
+ G3D.frame(cv,{ST,disp,trails,myPid,ME,tk,mode,watch:cv!==cvS,followId:fid||null,names:new Map((ROOM?ROOM.players:[]).map(p=>[p.id,p.n])),shot:cv===cvS?shotInfo():null});
  const hd=host.querySelector('.hud3d');if(hd&&fol){const h=`⛳ Hole ${ST.hole+1}/${ROOM&&ROOM.settings&&ROOM.settings.order?ROOM.settings.order.length:10}`;if(hd.children[0].textContent!==h)hd.children[0].textContent=h;const tt='⏱ '+fmt(ST.l);if(hd.children[1].textContent!==tt)hd.children[1].textContent=tt;hd.children[1].classList.toggle('low',ST.l<=10)}
  const ov=host.querySelector('.ov3d');if(ov)ov.classList.toggle('on',ST.ph==='paused');const wf=host.querySelector('.windfx');if(wf){const on=!!(ST.ev&&ST.ev.ty==='wind');wf.classList.toggle('on',on);if(on)wf.style.transform=`rotate(${Math.atan2(ST.ev.wy,ST.ev.wx)-(mode==='follow'&&window.G3D&&G3D.yawOf(cv)!=null?G3D.yawOf(cv)+Math.PI/2:0)}rad)`}
  if(cv===cvS){const ct=$('#camTog');if(ct.dataset.s!==String(camOn)){ct.dataset.s=String(camOn);ct.classList.toggle('img',camOn);ct.innerHTML=camOn?'<img src="img/ui2/btn_fullcourse.webp" alt="전체 코스 보기">':'🎯 내 공 따라가기'}}}
@@ -967,8 +982,8 @@ function loop(){fr++;
   if(v==='v-play'||v==='v-gal')countdown(ST.l,ST.ph);
   if(v==='v-gal'&&musEl&&musOn&&ST.map!==musMap)music(ST.map);
   if(v==='v-play'){const sid=specUpdate();drawAny(cvS,false,follow3d()||sid!=null?'follow':'overview',sid);$('#hMap').textContent=`${m.icon} ${m.name} · ${m.lv}`;$('#hPar').textContent=m.par;$('#hTime').textContent=fmt(ST.l);setEv($('#evStu'));if(!bankQ&&fr%30==0)newBank()}
-  if(v==='v-gal'&&ROOM.phase!=='lobby'){{const wf=watchPick('Gal');drawAny($('#cvGal'),true,wf!=null?'follow':'tv',wf)}$('#gMap').textContent=`${m.icon} ${m.name} · ${m.lv} · 파 ${m.par}`;$('#gHole').textContent=`홀 ${ST.hole+1} / ${ROOM.settings.order.length} · ${UNITS[ROOM.settings.unit-1]||'전 단원 섞기'}`;$('#gTime').textContent=fmt(ST.l);setEv($('#evGal'))}
-  if(v==='v-tch'){{const wf=watchPick('Tch');drawAny($('#cvTch'),true,wf!=null?'follow':'teacher',wf)}const pz=ST.ph==='paused',cp=$('#cPause');if(cp.dataset.p!==String(pz)){cp.dataset.p=String(pz);cp.querySelector('img').src=`img/ui3/tc-${pz?'resume':'pause'}.webp`;cp.querySelector('span').textContent=pz?'재개':'일시정지'}}}
+  if(v==='v-gal'&&ROOM.phase!=='lobby'){{const wf=watchPick('Gal');drawAny($('#cvGal'),true,wf!=null?'follow':'tv',wf);pipDraw('Gal',wf)}$('#gMap').textContent=`${m.icon} ${m.name} · ${m.lv} · 파 ${m.par}`;$('#gHole').textContent=`홀 ${ST.hole+1} / ${ROOM.settings.order.length} · ${UNITS[ROOM.settings.unit-1]||'전 단원 섞기'}`;$('#gTime').textContent=fmt(ST.l);setEv($('#evGal'))}
+  if(v==='v-tch'){{const wf=watchPick('Tch');drawAny($('#cvTch'),true,wf!=null?'follow':'teacher',wf);pipDraw('Tch',wf)}const pz=ST.ph==='paused',cp=$('#cPause');if(cp.dataset.p!==String(pz)){cp.dataset.p=String(pz);cp.querySelector('img').src=`img/ui3/tc-${pz?'resume':'pause'}.webp`;cp.querySelector('span').textContent=pz?'재개':'일시정지'}}}
  else if(v==='v-tch'&&ROOM&&fr%30==0&&!use3d()){const bi=img(`img/course/${ROOM.settings.order[0]}.webp`);if(ok(bi))$('#cvTch').getContext('2d').drawImage(bi,0,0,1000,563)}
  requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
@@ -989,6 +1004,9 @@ function watchPick(k){const w=WATCH[k],bar=$('#wb'+k),on=watchOn();
 function watchSet(k,m,id){const w=WATCH[k];w.m=m;if(id!=null){w.id=id;w.t=performance.now();w.lost=0}else if(m!=='all'&&!watchList().includes(w.id))watchStep(k,1);else w.t=performance.now();
  $('#wb'+k).querySelectorAll('[data-wm]').forEach(b=>b.classList.toggle('on',b.dataset.wm===m));if(k==='Tch'&&ROOM)renderTeacher()}
 document.querySelectorAll('.watchbar').forEach(bar=>{const k=bar.dataset.k;bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wm)watchSet(k,b.dataset.wm);if(b.dataset.wd){if(WATCH[k].m==='auto')watchSet(k,'one');watchStep(k,+b.dataset.wd)}})});
+
+function pipDraw(k,fid){let on=fid!=null;const el=$('#pip'+k);on=on&&use3d();if(el.classList.contains('on')!==on)el.classList.toggle('on',on);if(on&&fr%2===0)G3D.pip(el.querySelector('canvas'),disp.get(fid))}
+document.querySelectorAll('.pipwin').forEach(el=>el.addEventListener('click',()=>watchSet(el.id.slice(3),'all')));
 /* ---------- 하는 방법 ---------- */
 let howPg=0;
 function howShow(i){const pgs=document.querySelectorAll('#howto .hpg');howPg=Math.max(0,Math.min(pgs.length-1,i));pgs.forEach((x,j)=>x.classList.toggle('on',j===howPg));document.querySelectorAll('#howDots i').forEach((x,j)=>x.classList.toggle('on',j===howPg));
@@ -1019,7 +1037,9 @@ function renderTeacher(){const r=ROOM,s=r.settings;$('#tClsName').textContent=r.
  $('#sEvAuto').checked=s.evAuto;$('#sChat').checked=s.chatOn;$('#sTrade').checked=s.tradeOn;$('#sHit').checked=s.ballHit;
  document.querySelectorAll('[data-m]').forEach(x=>{x.checked=s.order.includes(+x.dataset.m);x.disabled=r.phase!=='lobby'});
  $('#cStart').disabled=!(r.phase==='lobby'||r.phase==='final');$('#cHole').disabled=r.phase!=='end';
- $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td><button class="watchbtn${WATCH.Tch.m!=='all'&&WATCH.Tch.id===p.id?' on':''}" data-watch="${p.id}" title="미니 코스에서 이 학생 시점으로 보기">👀</button> ${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
+ $('#tTable').innerHTML=r.players.map((p,i)=>`<tr class="${p.c||p.bot?'':'off'}"><td class="num">${i+1}</td><td>${esc(p.n)}${p.c||p.bot?'':' 💤'}</td><td>${bimg(p.b)}</td><td>${esc(p.hr||p.st)}</td><td class="num">${p.s}</td><td class="num">${p.g}</td><td class="num">${p.e}</td><td class="num">${p.tk}</td><td class="num"><b>${p.g+p.e}</b></td><td><button class="watchbtn${WATCH.Tch.m!=='all'&&WATCH.Tch.id===p.id?' on':''}" data-watch="${p.id}" title="관전 화면에서 이 학생 시점으로 보기">👀</button> ${p.bot?'':`<button class="btn ghost" data-kick="${p.id}" style="min-height:34px;padding:2px 8px">내보내기</button>`}</td></tr>`).join('')}
+$('#tchFs').onclick=()=>{const el=$('#tchWatch');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else el.requestFullscreen().catch(()=>{})};
+document.addEventListener('fullscreenchange',()=>{$('#tchFs').textContent=document.fullscreenElement===$('#tchWatch')?'✕ 전체 화면 끝내기':'⛶ 전체 화면'});
 $('#fsBtn').onclick=()=>{try{$('#v-gal').requestFullscreen().catch(()=>{})}catch(e){}};
 }
 </script>
