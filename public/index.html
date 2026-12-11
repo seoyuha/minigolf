@@ -425,6 +425,8 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
 .course>.pipwin.on{display:block}
 .pipwin .pipmk{position:absolute;z-index:4;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #fff;background:#2f8fe0;box-shadow:0 0 0 3px #2f8fe088;animation:pipmk 1s ease-in-out infinite alternate;pointer-events:none}@keyframes pipmk{to{box-shadow:0 0 0 8px #2f8fe000}}
 .pipwin .piplbl{position:absolute;left:6px;top:4px;z-index:3;font-family:Jua;font-size:13px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);pointer-events:none}
+
+#galOver .tvnext{position:absolute;right:2.5%;bottom:4%;z-index:5;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:Jua;color:#fff;text-shadow:0 2px 3px #000;font-size:clamp(14px,1.3vw,22px)}#galOver .tvnext img{height:clamp(70px,8vw,130px);display:block}#galOver .tvnext:disabled{opacity:.5}#galOver .tvnext span:empty{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -535,7 +537,7 @@ header .who.pill{background:none!important;border-style:solid!important;border-w
       <div class="panel" style="padding:10px 14px"><div class="holebar"><span class="pill"><img class="ic" src="img/ui3/info-flag.webp" alt=""><span id="gMap"></span></span><span class="pill"><img class="ic" src="img/ui3/info-hole.webp" alt=""><span id="gHole"></span></span><span class="timer" id="gTime">0:00</span></div>
       <div class="course"><canvas id="cvGal" width="1000" height="563"></canvas><div class="course pipwin" id="pipGal" aria-label="전체 코스 작은 창"><canvas width="1000" height="563"></canvas><span class="piplbl">🗺️ 전체 코스</span></div><div class="watchbar none" id="wbGal" data-k="Gal"><div class="seg"><button data-wm="all" class="on">🎥 전체 코스</button><button data-wm="one">👤 학생 시점</button><button data-wm="auto">🔄 자동 돌려보기</button></div><div class="who2"><button class="nb" data-wd="-1" aria-label="이전 학생">◀</button><span class="nm">👀 <b></b></span><button class="nb" data-wd="1" aria-label="다음 학생">▶</button></div></div><button id="musBtn" aria-label="배경음악 켜기/끄기"><img src="img/ui3/tv-music-off.webp" alt=""><span>음악 켜기</span></button><div class="windfx"></div><div class="ov3d"><img src="img/ui4/pause-pause-banner.webp" alt="잠깐 멈춤"></div><div class="evb" id="evGal"><img alt=""><span></span></div>
         <div class="cd3"></div><div class="intro" id="inGal"><img class="c" alt=""><div class="cap"><img src="img/ui/banners_ready.webp" alt="Are you ready?"><div></div></div></div>
-        <div class="modal" id="galOver"><div class="mbox bare" id="galBox" style="width:min(560px,100%)"></div></div></div></div>
+        <div class="modal" id="galOver"><div class="mbox bare" id="galBox" style="width:min(560px,100%)"></div><button class="ibtn tvnext" id="tvNext" data-tvnext style="display:none" aria-label="다음 홀로!"><img src="img/ui/buttons_next_hole.webp" alt=""><span></span></button></div></div></div>
       <div id="galFinal" style="display:none;margin-top:14px"></div>
     </div>
     <aside class="panel evcol" data-frame="frame_purple"><div class="ribbon purple">⭐ 게임 이벤트</div><ul class="ticker" id="ticker"></ul><button class="tvic" id="fsBtn" style="margin-top:8px" title="전체 화면" aria-label="전체 화면"><img src="img/ui3/tv-fullscreen.webp" alt=""></button></aside>
@@ -667,7 +669,7 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.g
 function setWho(t){$('#who').textContent=t;$('#who').style.display=t?'':'none'}
 socket.on('disconnect',()=>{$('#net').style.display='block'});
 socket.on('connect',()=>{$('#net').style.display='none';rejoin()});
-function rejoin(){if(role==='stu'&&code)doJoin(code,'',true);if(role==='gal'&&code)socket.emit('watch',{code},()=>{});if(role==='tch'&&code&&tpw)socket.emit('teacher:login',{pw:tpw},r=>{if(r.ok)socket.emit('teacher:open',{code},()=>{})})}
+function rejoin(){if(role==='stu'&&code)doJoin(code,'',true);if(role==='gal'&&code)socket.emit('watch',{code,k:qs.get('tv')===code?qs.get('k'):null},r=>{if(r&&r.ok)tvCtl=!!r.ctl});if(role==='tch'&&code&&tpw)socket.emit('teacher:login',{pw:tpw},r=>{if(r.ok)socket.emit('teacher:open',{code},()=>{})})}
 
 /* ---------- 입장 ---------- */
 const qs=new URLSearchParams(location.search);
@@ -679,14 +681,14 @@ function doJoin(c,name,silent){const key=ls.get('golf-key-'+c);
 $('#jName').value=ls.get('golf-name')||'';
 $('#jGo').onclick=()=>{const c=$('#jCode').value.trim(),n=$('#jName').value.trim();if(!/^\d{4}$/.test(c))return $('#jErr').textContent='반 코드 4자리를 써 주세요';if(!n&&!ls.get('golf-key-'+c))return $('#jErr').textContent='이름을 써 주세요';doJoin(c,n)};
 $('#jName').onkeydown=e=>{if(e.key==='Enter')$('#jGo').click()};
-$('#wGo').onclick=()=>{const c=$('#wCode').value.trim();socket.emit('watch',{code:c},r=>{if(!r.ok)return $('#wErr').textContent='반 코드를 다시 확인해 주세요';role='gal';code=c;setWho('📺 갤러리 · '+c);route()})};
+$('#wGo').onclick=()=>{const c=$('#wCode').value.trim();socket.emit('watch',{code:c,k:qs.get('tv')===c?qs.get('k'):null},r=>{if(!r.ok)return $('#wErr').textContent='반 코드를 다시 확인해 주세요';role='gal';code=c;tvCtl=!!r.ctl;setWho('📺 갤러리 · '+c);route()})};
 let tpw='';
 $('#tLogin').onclick=()=>{tpw=$('#tPw').value;socket.emit('teacher:login',{pw:tpw},r=>{if(!r.ok){$('#tErr').textContent='비밀번호가 달라요';return}$('#tErr').textContent='';$('#tRooms').style.display='block';
  $('#tRoomList').innerHTML=r.rooms.length?r.rooms.map(x=>`<button class="btn ghost" data-open="${esc(x.code)}">${esc(x.cls)} · ${esc(x.code)} (${x.n}명)</button>`).join(''):'<span class="note">아직 없어요</span>'})};
 $('#tPw').onkeydown=e=>{if(e.key==='Enter')$('#tLogin').click()};
 $('#tRoomList').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openRoom(b.dataset.open)};
 $('#tCreate').onclick=()=>socket.emit('teacher:create',{cls:$('#tCls').value},r=>openRoom(r.code));
-function openRoom(c){socket.emit('teacher:open',{code:c},r=>{if(!r.ok)return;role='tch';code=c;setWho('🎛️ 교사 · '+c);$('#tCode').innerHTML=String(c).split('').map(d=>`<i>${d}</i>`).join('');$('#tTv').href='/?tv='+c;show('tch')})}
+function openRoom(c){socket.emit('teacher:open',{code:c},r=>{if(!r.ok)return;role='tch';code=c;setWho('🎛️ 교사 · '+c);$('#tCode').innerHTML=String(c).split('').map(d=>`<i>${d}</i>`).join('');$('#tTv').href='/?tv='+c+(r.tvKey?'&k='+r.tvKey:'');show('tch')})}
 
 /* ---------- 서버 메시지 ---------- */
 let lastHoleKey='';
@@ -735,9 +737,11 @@ function renderRoom(){if(!ROOM)return;const r=ROOM,ps=r.players,on=ps.filter(p=>
   $('#t5Stu').innerHTML='<span class="tt"><img src="img/ui3/info-trophy.webp" alt="">TOP 5</span>'+ps.slice(0,5).map((p,k)=>`<div class="c rr i${k} ${p.id===myPid?'me':''}"><span class="n">${k+1}</span><span class="e">${bimg(p.b)}</span><span class="nm"><b>${esc(p.n)}</b></span><span class="s">${p.g+p.e}점</span></div>`).join('');
   $('#chat').querySelectorAll('button').forEach(b=>b.disabled=!r.settings.chatOn)}}
 function rankRow(p,i){return `<li class="rr i${Math.min(i,3)} ${p.c||p.bot?'':'off'} ${p.id===myPid?'me':''}"><span class="n">${i+1}</span><span class="e">${bimg(p.b)}</span><span class="nm"><b>${esc(p.n)}</b><small>${esc(p.hr||p.st)} · ${p.s}타${p.tk?` · 🎟️${p.tk}`:''}</small></span><span class="s">${p.g+p.e}점</span></li>`}
+let tvCtl=false;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tvnext]');if(!b||b.disabled)return;b.disabled=true;socket.emit('tv:next')});
 function renderGallery(){const r=ROOM,ps=r.players;$('#rkGal').innerHTML=ps.slice(0,12).map(rankRow).join('');
  const fin=$('#galFinal');
- if(r.phase==='end'){const top=ps.slice(0,5);const RY=[37,47.6,58.2,68.2,76.5,84.8];$('#galBox').innerHTML=`<div class="rk6"><img src="img/ui2/panel_rank6.webp" alt=""><div class="pl">🏁 ${MAPS[r.map].name} 끝!</div>${ps.slice(0,6).map((p,i)=>`<div class="rw" style="top:${RY[i]}%;${i>2?'left:19%;width:69.5%':''}">${i>2?`<b style="position:absolute;left:-9.5%;width:7%;text-align:center;color:#8a5a2b">${i+1}</b>`:''}${bimg(p.b)}<span class="nm">${esc(p.n)}</span><span class="sc">${p.g+p.e}점</span></div>`).join('')}<div class="ft">선생님이 ‘다음 홀로!’를 누르면 계속해요</div></div>`;$('#galOver').classList.add('on');fin.style.display='none'}
+ if(r.phase==='end'){const top=ps.slice(0,5);const RY=[37,47.6,58.2,68.2,76.5,84.8];$('#galBox').innerHTML=`<div class="rk6"><img src="img/ui2/panel_rank6.webp" alt=""><div class="pl">🏁 ${MAPS[r.map].name} 끝!</div>${ps.slice(0,6).map((p,i)=>`<div class="rw" style="top:${RY[i]}%;${i>2?'left:19%;width:69.5%':''}">${i>2?`<b style="position:absolute;left:-9.5%;width:7%;text-align:center;color:#8a5a2b">${i+1}</b>`:''}${bimg(p.b)}<span class="nm">${esc(p.n)}</span><span class="sc">${p.g+p.e}점</span></div>`).join('')}${tvCtl?'':'<div class="ft">선생님이 ‘다음 홀로!’를 누르면 계속해요</div>'}</div>`;$('#galOver').classList.add('on');{const lastH=r.holeIdx>=r.settings.order.length-1,nb=$('#tvNext');nb.style.display=tvCtl?'':'none';nb.disabled=false;nb.title=lastH?'최종 결과 보기':'다음 홀로!';nb.querySelector('span').textContent=lastH?'🏆 최종 결과 보기':''}fin.style.display='none'}
  else if(r.phase==='final'){$('#galOver').classList.remove('on');const t=ps.slice(0,3),pos=[[50,61],[24.5,67],[75.5,68]];
   fin.style.display='block';fin.innerHTML=`<div class="podium"><div class="ttl">🏆 최종 결과</div>${t.map((p,i)=>`<div class="pp" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><span>${esc(p.n)} · ${p.g+p.e}점</span>${bimg(p.b,'b')}</div>`).join('')}</div>${ps.length>3?`<div class="panel" data-fin style="margin-top:12px"><ol class="rank" start="4">${ps.slice(3,12).map((p,i)=>rankRow(p,i+3)).join('')}</ol></div>`:''}`;
   $('#cvGal').closest('.panel').style.display='none'}

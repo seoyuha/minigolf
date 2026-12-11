@@ -128,6 +128,11 @@ function startHole(room) {
   log(room, `⛳ ${room.holeIdx + 1}번 홀 ${m.icon} ${m.name} 시작! 제한 시간 ${Math.floor(room.left / 60)}분${room.left % 60 ? ' ' + room.left % 60 + '초' : ''}`);
   pushRoom(room);
 }
+function nextHole(room) {
+  if (room.phase !== 'end') return;
+  if (room.holeIdx < room.settings.order.length - 1) { room.holeIdx++; startHole(room); }
+  else { room.phase = 'final'; const r = ranking(room); r.forEach((p, i) => toP(p, 'final', { rank: i + 1, total: total(p), n: r.length })); log(room, `🏆 모든 홀 끝! 우승 ${r[0] ? r[0].name : '-'}`); }
+}
 function endHole(room) {
   if (room.phase !== 'play' && room.phase !== 'paused') return;
   room.phase = 'end'; room.ev = null;
@@ -319,11 +324,18 @@ io.on('connection', socket => {
     if (!socket.data.teacher || typeof ack !== 'function') return;
     const room = rooms.get(String(d && d.code)); if (!room) return ack({ ok: false });
     socket.data.code = room.code; socket.data.troom = room.code; socket.join('r:' + room.code);
-    ack({ ok: true }); socket.emit('room', roomInfo(room));
+    if (!room.tvKey) room.tvKey = crypto.randomBytes(9).toString('hex');
+    ack({ ok: true, tvKey: room.tvKey }); socket.emit('room', roomInfo(room));
   });
   socket.on('watch', (d, ack) => {
     const room = rooms.get(String(d && d.code)); if (typeof ack !== 'function') return; if (!room) return ack({ ok: false });
-    socket.data.code = room.code; socket.join('r:' + room.code); ack({ ok: true }); socket.emit('room', roomInfo(room));
+    // 교사 화면의 'TV 화면 열기'로 연 TV(열쇠가 맞음)만 '다음 홀로'를 누를 수 있어요
+    const ctl = !!(room.tvKey && d.k && String(d.k) === room.tvKey);
+    socket.data.code = room.code; socket.data.tvctl = ctl ? room.code : null; socket.join('r:' + room.code); ack({ ok: true, ctl }); socket.emit('room', roomInfo(room));
+  });
+  socket.on('tv:next', () => {
+    const room = getRoom(); if (!room || !socket.data.tvctl || socket.data.tvctl !== room.code) return;
+    room.lastActive = Date.now(); if (room.phase === 'end') { nextHole(room); pushRoom(room); }
   });
   socket.on('join', (d, ack) => {
     if (typeof ack !== 'function') return;
@@ -411,10 +423,7 @@ io.on('connection', socket => {
     if (a === 'endHole') endHole(room);
     if (a === 'next') {
       if (room.phase === 'play' || room.phase === 'paused') endHole(room);
-      else if (room.phase === 'end') {
-        if (room.holeIdx < room.settings.order.length - 1) { room.holeIdx++; startHole(room); }
-        else { room.phase = 'final'; const r = ranking(room); r.forEach((p, i) => toP(p, 'final', { rank: i + 1, total: total(p), n: r.length })); log(room, `🏆 모든 홀 끝! 우승 ${r[0] ? r[0].name : '-'}`); }
-      }
+      else if (room.phase === 'end') nextHole(room);
     }
     if (a === 'reset') { room.phase = 'lobby'; room.holeIdx = 0; room.ev = null; players(room).forEach(p => { Object.assign(p, { golf: 0, eng: 0, cor: 0, tickets: 0, strokes: 0, strokesAll: 0, done: false, frozen: false, status: '대기', holeRes: '', quiz: null, qq: [] }); toP(p, 'reset', {}); sendMe(p); }); room.logs = []; log(room, '처음 화면으로'); }
     if (a === 'event') trigger(room, d.type);
